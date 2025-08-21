@@ -1,0 +1,1227 @@
+/* Georgia is a system font, no need to import */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Georgia Font Applied Site-Wide */
+* {
+  font-family: Georgia, 'Times New Roman', serif !important;
+}
+
+/* Enhanced Button Styling with Gold/Teal Borders */
+.btn-next-play {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-weight: bold;
+  border: 2px solid #FFD700;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+  transition: all 0.3s ease;
+  margin: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+}
+
+.btn-next-play:hover {
+  border: 2px solid #FFC400;
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-weight: bold;
+  border: 2px solid #14B8A6;
+  box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+  transition: all 0.3s ease;
+  margin: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+}
+
+.btn-secondary:hover {
+  border: 2px solid #0D9488;
+  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Enhanced Spacing and Layout */
+.section-spacing {
+  padding: 2rem 1rem;
+  margin: 1rem 0;
+}
+
+.btn-spacing {
+  margin: 1rem 0.5rem;
+}
+
+.content-spacing {
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+/* Mobile-First Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .text-responsive {
+    font-size: 1.25rem;
+  }
+  
+  .btn-mobile {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    margin: 0.75rem;
+    min-height: 3rem;
+  }
+  
+  .mobile-spacing {
+    margin: 1.5rem 0;
+    padding: 1rem;
+  }
+  
+  .mobile-form-spacing {
+    margin-bottom: 2rem;
+  }
+  
+  .mobile-button-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .mobile-safe-area {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  
+  /* Hero Section Mobile Optimizations */
+  .hero-title-mobile {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-description-mobile {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+  }
+  
+  /* Login Page Mobile Optimizations */
+  .auth-card-mobile {
+    margin: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+  
+  .auth-input-mobile {
+    font-size: 16px; /* Prevents zoom on iOS */
+    min-height: 3rem;
+  }
+
+  /* Auth Form Spacing Fix */
+  .auth-form-spacing > * + * {
+    margin-top: 1.25rem !important; /* Force 20px spacing between form elements */
+  }
+
+  .auth-input-spacing {
+    margin-bottom: 1.5rem !important; /* 24px bottom margin for inputs */
+  }
+
+  .auth-field-spacing {
+    margin-bottom: 1.25rem !important; /* 20px between form fields */
+  }
+  
+  /* Navigation Mobile Optimizations */
+  .nav-mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+  }
+}
+
+/* iOS Specific Optimizations */
+@supports (-webkit-touch-callout: none) {
+  .mobile-safe-area {
+    padding-top: max(env(safe-area-inset-top), 1rem);
+    padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+  }
+  
+  .auth-input-mobile {
+    -webkit-appearance: none;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Android Specific Optimizations */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+  .mobile-portrait-stack {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .mobile-full-width {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+
+/* Section Contrast - Alternating Backgrounds */
+.section-dark {
+  background-color: #0b132b;
+  padding: 2rem 1rem;
+  margin: 1rem 0;
+}
+
+.section-darker {
+  background-color: #111827;
+  padding: 2rem 1rem;
+  margin: 1rem 0;
+}
+
+.section-separator {
+  border-top: 1px solid rgba(34, 211, 238, 0.1);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+  margin: 1.5rem 0;
+}
+
+/* Accessibility - Focus States */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #FFC400;
+  outline-offset: 2px;
+}
+
+/* Respect Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .animate-scroll-left,
+  .animate-pulse,
+  .animate-float {
+    animation: none !important;
+  }
+}
+
+/* Championship Button Styling */
+.btn-high-contrast {
+  background: linear-gradient(135deg, #FFD700, #FFC400, #FFD700);
+  color: #0B1020;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+  border: 2px solid rgba(255, 215, 0, 0.6);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-high-contrast:hover {
+  background: linear-gradient(135deg, #FFF700, #FFD700, #FFF700);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+/* ===== MOBILE RESCUE CSS ===== */
+/* Base Mobile Reset */
+html { box-sizing: border-box; }
+*,*::before,*::after { box-sizing: inherit; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  -webkit-text-size-adjust: 100%; /* prevent iOS auto-zoom */
+  overflow-x: hidden; /* kill sideways scroll */
+}
+
+/* Images & embeds scale down */
+img, svg, video, canvas, iframe { 
+  max-width: 100%; 
+  height: auto; 
+}
+
+/* Links & buttons are big enough to tap */
+a, button { 
+  min-height: 44px; 
+  touch-action: manipulation; /* prevent double-tap zoom */
+}
+
+/* Inputs at least 16px to stop iOS zoom */
+input, select, textarea { 
+  font-size: 16px; 
+}
+
+/* Fluid Type & Spacing */
+/* Mobile-First Production CSS */
+:root {
+  /* Fluid typography variables */
+  --step--1: clamp(0.85rem, 0.80rem + 0.2vw, 0.95rem);
+  --step-0: clamp(1rem, 0.95rem + 0.6vw, 1.125rem);
+  --step-1: clamp(1.15rem, 1rem + 1.2vw, 1.35rem);
+  --step-2: clamp(1.35rem, 1.1rem + 2vw, 1.75rem);
+  --step-3: clamp(1.6rem, 1.2rem + 3vw, 2.25rem);
+  --gap: clamp(12px, 2.8vw, 24px);
+  
+  /* Mobile-specific layout heights */
+  --hdr-h: 56px;
+  --ticker-h: 40px;
+  --fab: 62px;
+  /* Championship Gold & Blue Color Scheme */
+  --background: hsl(220, 30%, 8%);  /* Deep Navy Blue */
+  --foreground: hsl(45, 100%, 75%);  /* Championship Gold Text */
+  --card: hsl(220, 20%, 12%);  /* Dark Blue Cards */
+  --card-foreground: hsl(45, 100%, 85%);  /* Bright Gold on Cards */
+  --popover: hsl(220, 25%, 15%);
+  --popover-foreground: hsl(45, 95%, 80%);
+  --primary: hsl(45, 100%, 60%);  /* Pure Gold Primary */
+  --primary-foreground: hsl(220, 30%, 10%);  /* Dark Blue on Gold */
+  --secondary: hsl(220, 20%, 18%);
+  --secondary-foreground: hsl(45, 90%, 75%);
+  --muted: hsl(220, 15%, 25%);
+  --muted-foreground: hsl(45, 80%, 70%);
+  --accent: hsl(45, 95%, 55%);  /* Bright Gold Accent */
+  --accent-foreground: hsl(220, 25%, 12%);
+  --destructive: hsl(0, 75%, 55%);
+  --destructive-foreground: hsl(45, 90%, 85%);
+  --border: hsl(220, 20%, 25%);
+  --input: hsl(220, 25%, 15%);
+  --ring: hsl(45, 85%, 60%);  /* Gold Focus Ring */
+  --chart-1: hsl(45, 100%, 60%);
+  --chart-2: hsl(210, 80%, 65%);
+  --chart-3: hsl(45, 85%, 50%);
+  --chart-4: hsl(220, 60%, 60%);
+  --chart-5: hsl(45, 75%, 45%);
+  --sidebar: hsl(220, 20%, 12%);
+  --sidebar-foreground: hsl(210, 25%, 7.8431%);
+  --sidebar-primary: hsl(210, 40%, 45%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(240, 25%, 55%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(205.0000, 25.0000%, 90.5882%);
+  --sidebar-ring: hsl(210, 40%, 45%);
+  
+  /* NEXT PLAY Championship Colors - BRIGHT VISIBILITY FIX */
+  --bg: #0a0f1d;        /* Deep night background */
+  --surface: #0b1224;   /* Surface layer */
+  --card: #0a0f1d;      /* Card background */
+  --card-b: rgba(255,255,255,0.15); /* Card border - MORE VISIBLE */
+  --blue: #4B9BFF;      /* Brighter Blue - MORE VISIBLE */
+  --gold: #FFD700;      /* Gold (primary CTA) */
+  --red: #FF4444;       /* Brighter Red - MORE VISIBLE */
+  --text: #FFFFFF;      /* BRIGHT WHITE TEXT */
+  --text-muted: #E0E0E0;     /* BRIGHT GRAY TEXT */
+  
+  /* NEXT PLAY Championship Theme - Teal, Gold & Black */
+  --nextplay-teal: var(--blue);        /* Primary blue */
+  --nextplay-teal-dark: #154887;       /* Dark blue */
+  --nextplay-gold: var(--gold);        /* Championship gold */
+  --nextplay-black: var(--bg);         /* Deep black */
+  --nextplay-gray: var(--surface);     /* Dark gray */
+  --nextplay-white: var(--text);       /* Soft white */
+  
+  /* Legacy color mappings for compatibility */
+  --oracle-dark: var(--nextplay-black);
+  --oracle-primary: var(--nextplay-teal);
+  --oracle-accent: var(--nextplay-gold);
+  --oracle-light: var(--nextplay-white);
+  --oracle-highlight: var(--nextplay-teal);
+  --oracle-danger: hsl(0, 60%, 55%);
+  --oracle-green: var(--nextplay-teal);
+  --oracle-emerald: var(--nextplay-teal);
+  --oracle-gold: var(--nextplay-gold);
+  --oracle-red: var(--oracle-danger);
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --font-orbitron: 'Orbitron', monospace;
+  --radius: 0.75rem;
+}
+
+/* Mobile-safe container */
+.container {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+/* Make multi-column blocks wrap cleanly on phones */
+.row { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: var(--gap); 
+}
+
+.col { 
+  flex: 1 1 300px; 
+  min-width: 0; 
+}
+
+/* CSS Grid auto-fit cards */
+.grid {
+  display: grid; 
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Hero Section (safe mobile height) */
+.hero-mobile-safe {
+  min-height: 100svh; /* iOS 16+ */
+  min-height: 100dvh; /* modern */
+  padding: max(20px, env(safe-area-inset-top)) var(--gap) var(--gap);
+  display: grid; 
+  align-content: center; 
+  justify-items: start;
+  text-align: left;
+}
+
+/* Kill common overflow culprits */
+table, .table { 
+  display: block; 
+  width: 100%; 
+  overflow-x: auto; 
+}
+
+pre, code { 
+  white-space: pre-wrap; 
+  word-break: break-word; 
+}
+
+[class*="marquee"], [style*="width:1200px"], .wide {
+  max-width: 100% !important;
+}
+
+/* Footer safe area padding */
+.footer { 
+  padding-bottom: max(var(--gap), env(safe-area-inset-bottom)); 
+}
+
+/* Scroll margin for sticky headers */
+[id] { 
+  scroll-margin-top: 90px; 
+}
+
+/* Mobile-specific scroll margins and padding */
+@media (max-width: 900px) {
+  [id] { 
+    scroll-margin-top: calc(var(--hdr-h) + var(--ticker-h) + 12px); 
+  }
+  
+  main { 
+    padding-bottom: calc(var(--fab) + env(safe-area-inset-bottom) + 24px); 
+  }
+  
+  /* Ensure floating CTA doesn't cover content */
+  .pb-safe {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Responsive headings with fluid typography */
+h1 { 
+  font-size: clamp(1.8rem, 3.8vw + 1rem, 2.4rem); 
+  line-height: 1.12; 
+}
+
+h2 { 
+  font-size: clamp(1.35rem, 2.6vw + .9rem, 1.8rem); 
+  line-height: 1.18; 
+}
+
+.dark {
+  --background: hsl(0, 0%, 3.9%);
+  --foreground: hsl(0, 0%, 100%);  /* BRIGHT WHITE */
+  --card: hsl(0, 0%, 6.9%);
+  --card-foreground: hsl(0, 0%, 100%);  /* BRIGHT WHITE */
+  --popover: hsl(0, 0%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 100%);  /* BRIGHT WHITE */
+  --primary: hsl(210, 100%, 65%);  /* BRIGHT BLUE */
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(220, 15%, 20%);
+  --secondary-foreground: hsl(0, 0%, 100%);  /* BRIGHT WHITE */
+  --muted: hsl(220, 10%, 20%);
+  --muted-foreground: hsl(0, 0%, 90%);  /* BRIGHT GRAY */
+  --accent: hsl(240, 60%, 70%);  /* BRIGHT ACCENT */
+  --accent-foreground: hsl(0, 0%, 100%);  /* BRIGHT WHITE */
+  --destructive: hsl(0, 100%, 65%);  /* BRIGHT RED */
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 25%);  /* MORE VISIBLE BORDERS */
+  --input: hsl(0, 0%, 14.9%);
+  --ring: hsl(210, 100%, 65%);  /* BRIGHT RING */
+  --chart-1: hsl(210, 100%, 65%);  /* BRIGHT CHARTS */
+  --chart-2: hsl(240, 60%, 70%);
+  --chart-3: hsl(200, 80%, 60%);
+  --chart-4: hsl(220, 70%, 65%);
+  --chart-5: hsl(260, 50%, 65%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background: linear-gradient(135deg, hsl(0, 0%, 5%) 0%, hsl(180, 60%, 15%) 100%);
+    color: #FFFFFF !important;  /* FORCE BRIGHT WHITE TEXT */
+  }
+  
+  /* FORCE ALL TEXT TO BE READABLE - BRIGHT WHITE */
+  h1, h2, h3, h4, h5, h6 {
+    color: #FFFFFF !important;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.95) !important;
+    font-weight: bold !important;
+  }
+  
+  p, span, div, a, li {
+    color: #FFFFFF !important;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9) !important;
+  }
+  
+  /* Ensure ALL text is BRIGHT and VISIBLE */
+  .text-gray-400 {
+    color: #E0E0E0 !important;  /* BRIGHT GRAY */
+  }
+  
+  .text-gray-300 {
+    color: #F0F0F0 !important;  /* VERY BRIGHT GRAY */
+  }
+  
+  .text-gray-200 {
+    color: #F8F8F8 !important;  /* NEAR WHITE */
+  }
+  
+  .text-gray-100 {
+    color: #FFFFFF !important;  /* PURE WHITE */
+  }
+}
+
+/* AI Chat Widget Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes slide-up {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+
+
+/* Improved Dropdown and Select Text Visibility */
+select, .dropdown-menu, [role="combobox"], [role="listbox"] {
+  color: hsl(210, 30%, 95%) !important;
+  background-color: hsl(220, 20%, 15%) !important;
+}
+
+select option, [role="option"] {
+  color: hsl(210, 30%, 95%) !important;
+  background-color: hsl(220, 20%, 18%) !important;
+}
+
+select:hover, [role="combobox"]:hover {
+  background-color: hsl(220, 20%, 20%) !important;
+}
+
+@layer utilities {
+  /* Oracle Theme Colors */
+  .bg-oracle-dark { background-color: var(--oracle-dark); }
+  .bg-oracle-green { background-color: hsl(210, 70%, 30%); } /* BLUE NOT GREEN */
+  .bg-oracle-emerald { background-color: hsl(210, 70%, 30%); } /* BLUE NOT GREEN */
+  .bg-oracle-light { background-color: var(--oracle-light); }
+  .bg-oracle-gold { background-color: var(--oracle-gold); }
+  .bg-oracle-red { background-color: var(--oracle-red); }
+  
+  .text-oracle-dark { color: var(--oracle-dark); }
+  .text-oracle-green { color: hsl(210, 70%, 30%); } /* BLUE NOT GREEN */
+  .text-oracle-emerald { color: hsl(210, 70%, 30%); } /* BLUE NOT GREEN */
+  .text-oracle-light { color: var(--oracle-light); }
+  .text-oracle-gold { color: var(--oracle-gold); }
+  .text-oracle-red { color: var(--oracle-red); }
+  
+  /* High Contrast Text Colors for Better Readability */
+  .text-readable-primary { color: hsl(210, 25%, 95%); }
+  .text-readable-secondary { color: hsl(210, 20%, 85%); }
+  .text-readable-muted { color: hsl(210, 15%, 75%); }
+  .text-readable-accent { color: hsl(240, 40%, 75%); }
+  
+  /* Updated border colors with professional theme */
+  .border-oracle-emerald\/20 { border-color: rgba(91, 134, 174, 0.2); }
+  .border-oracle-emerald\/30 { border-color: rgba(91, 134, 174, 0.3); }
+  .border-oracle-gold\/20 { border-color: rgba(134, 114, 178, 0.2); }
+  .border-oracle-gold\/30 { border-color: rgba(134, 114, 178, 0.3); }
+  
+  /* Typography */
+  .font-orbitron { font-family: var(--font-orbitron); }
+  
+  /* ULTIMATE TEXT VISIBILITY FIX - ALL TEXT BRIGHT WHITE */
+  .text-gray-300 { color: #FFFFFF !important; }
+  .text-gray-400 { color: #F5F5F5 !important; }
+  .text-gray-500 { color: #E8E8E8 !important; }
+  .text-gray-600 { color: #D0D0D0 !important; }
+  .text-muted { color: #E0E0E0 !important; }
+  .text-muted-foreground { color: #E0E0E0 !important; }
+  
+  /* Force ALL text elements to be bright and visible */
+  p, span, div, h1, h2, h3, h4, h5, h6, label, li, td, th, a, button, strong, em, small, code, pre {
+    opacity: 1 !important;
+    color: #FFFFFF !important;
+  }
+  
+  /* Ensure all headings POP with maximum visibility */
+  h1, h2, h3, h4, h5, h6 {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9), 0 4px 16px rgba(0,0,0,0.5) !important;
+    font-weight: 700 !important;
+  }
+  
+  /* All paragraphs and text content BRIGHT WHITE */
+  p, span, label, td, th {
+    color: #FFFFFF !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8) !important;
+  }
+  
+  /* FIX ALL INPUTS AND DROPDOWNS - MAXIMUM VISIBILITY */
+  select, input, textarea {
+    background-color: rgba(30, 30, 40, 0.95) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255,255,255,0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  select option {
+    background-color: #1a1a2e !important;
+    color: #ffffff !important;
+  }
+  
+  /* Fix Select/Dropdown visibility */
+  [role="combobox"], [data-state="open"], [data-state="closed"] {
+    background-color: rgba(30, 30, 40, 0.95) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  /* Fix dropdown content */
+  [role="listbox"], [role="option"] {
+    background-color: #1a1a2e !important;
+    color: #ffffff !important;
+  }
+  
+  [role="option"]:hover {
+    background-color: rgba(255, 215, 0, 0.2) !important;
+  }
+  
+  /* Fix Tabs visibility */
+  [role="tablist"] {
+    background-color: rgba(30, 30, 40, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  [role="tab"] {
+    color: #ffffff !important;
+  }
+  
+  [role="tab"][data-state="active"] {
+    background-color: rgba(255, 215, 0, 0.3) !important;
+  }
+  
+  /* Ensure all text on dark backgrounds is bright */
+  .bg-oracle-dark * {
+    color: hsl(210, 25%, 95%);
+  }
+  
+  .bg-oracle-dark .text-sm,
+  .bg-oracle-dark .text-xs {
+    color: hsl(210, 20%, 90%);
+  }
+  
+  /* Card and Component Text Readability */
+  .card, .glass-premium, .glass-dark {
+    color: hsl(210, 25%, 95%) !important;
+  }
+  
+  .card h1, .card h2, .card h3, .card h4, .card h5, .card h6,
+  .glass-premium h1, .glass-premium h2, .glass-premium h3,
+  .glass-dark h1, .glass-dark h2, .glass-dark h3 {
+    color: hsl(210, 30%, 98%) !important;
+  }
+  
+  /* Badge Text Readability */
+  .badge {
+    color: hsl(210, 30%, 98%) !important;
+    font-weight: 600;
+  }
+  
+  /* Button Text Readability */
+  button, .btn {
+    color: hsl(210, 30%, 98%) !important;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Fix oracle-dark backgrounds - make them more visible */
+  .bg-oracle-dark\/50, [class*="bg-oracle-dark/50"] {
+    background-color: rgba(20, 20, 30, 0.95) !important;
+  }
+  
+  .bg-oracle-dark\/30, [class*="bg-oracle-dark/30"] {
+    background-color: rgba(20, 20, 30, 0.9) !important;
+  }
+  
+  /* Specific Component Text Fixes */
+  .font-semibold, .font-bold {
+    color: hsl(210, 25%, 95%) !important;
+  }
+  
+  .text-oracle-primary {
+    color: hsl(210, 50%, 65%) !important;
+  }
+  
+  .text-oracle-accent {
+    color: hsl(240, 45%, 70%) !important;
+  }
+  
+  .text-oracle-gold {
+    color: hsl(45, 60%, 65%) !important;
+  }
+  
+  /* Glass Morphism Effects - MORE VISIBLE */
+  .glass-morphism {
+    background: rgba(20, 20, 30, 0.9) !important;
+    backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-dark {
+    background: rgba(15, 15, 25, 0.95) !important;
+    backdrop-filter: blur(10px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.5),
+      inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Premium Glass Effect - MORE SOLID */
+  .glass-premium {
+    background: rgba(25, 25, 35, 0.92) !important;
+    backdrop-filter: blur(10px) saturate(250%);
+    border: 1px solid rgba(255, 215, 0, 0.3) !important;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .glass-premium::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(134, 114, 178, 0.1) 50%,
+      transparent 70%
+    );
+    animation: shimmer 3s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+  }
+  
+  /* Maximum Readability Text Overrides */
+  p, span, div, li, a, label, td, th {
+    color: hsl(210, 25%, 95%);
+  }
+  
+  /* Ensure inputs and selects are readable */
+  input, select, textarea {
+    color: hsl(210, 25%, 95%) !important;
+    background-color: hsl(220, 15%, 20%) !important;
+  }
+  
+  /* Table text readability */
+  table {
+    color: hsl(210, 25%, 95%) !important;
+  }
+  
+  /* Link readability */
+  a {
+    color: hsl(210, 50%, 70%) !important;
+  }
+  
+  a:hover {
+    color: hsl(210, 60%, 80%) !important;
+  }
+  
+  /* Navigation text */
+  nav * {
+    color: hsl(210, 25%, 95%) !important;
+  }
+  
+  /* Override any remaining dark text */
+  .text-black, .text-gray-700, .text-gray-800, .text-gray-900 {
+    color: hsl(210, 25%, 95%) !important;
+  }
+  
+  /* Ensure all headings are bright */
+  h1, h2, h3, h4, h5, h6 {
+    color: hsl(210, 30%, 98%) !important;
+    font-weight: 600 !important;
+  }
+  
+  /* Interactive Effects */
+  .hover-tilt {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+  
+  .hover-tilt:hover {
+    transform: perspective(1500px) rotateX(10deg) rotateY(-10deg) translateZ(30px) scale(1.05);
+  }
+  
+  /* 3D Card Effects */
+  .prediction-card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  
+  .prediction-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, 
+      var(--oracle-emerald), 
+      var(--oracle-gold), 
+      var(--oracle-emerald));
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: -1;
+    filter: blur(8px);
+  }
+  
+  .prediction-card:hover {
+    transform: perspective(1000px) rotateX(5deg) translateY(-20px) translateZ(50px) scale(1.03);
+    box-shadow: 
+      0 30px 60px rgba(91, 134, 174, 0.4),
+      0 40px 80px rgba(134, 114, 178, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  
+  .prediction-card:hover::before {
+    opacity: 0.7;
+    animation: glow-rotate 3s linear infinite;
+  }
+  
+  @keyframes glow-rotate {
+    0% { filter: blur(8px) hue-rotate(0deg); }
+    100% { filter: blur(8px) hue-rotate(360deg); }
+  }
+  
+  /* Holographic Effect */
+  .holographic {
+    position: relative;
+    background: linear-gradient(135deg,
+      rgba(255, 0, 150, 0.1),
+      rgba(0, 255, 255, 0.1),
+      rgba(255, 255, 0, 0.1),
+      rgba(255, 0, 255, 0.1));
+    background-size: 200% 200%;
+    animation: holographic-shift 8s ease-in-out infinite;
+  }
+  
+  @keyframes holographic-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  /* Premium Button Effects */
+  .btn-premium {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    background: linear-gradient(135deg, var(--oracle-gold), var(--oracle-emerald));
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  .btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.4), 
+      transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn-premium:hover::before {
+    left: 100%;
+  }
+  
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  /* Soft Glow Effects - Professional Theme */
+  .neon-glow {
+    text-shadow: 
+      0 0 10px var(--oracle-primary),
+      0 0 20px var(--oracle-primary),
+      0 0 30px var(--oracle-accent),
+      0 0 40px var(--oracle-accent);
+    animation: neon-pulse 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes neon-pulse {
+    from {
+      text-shadow: 
+        0 0 10px var(--oracle-primary),
+        0 0 20px var(--oracle-primary),
+        0 0 30px var(--oracle-accent),
+        0 0 40px var(--oracle-accent);
+    }
+    to {
+      text-shadow: 
+        0 0 20px var(--oracle-primary),
+        0 0 30px var(--oracle-primary),
+        0 0 40px var(--oracle-accent),
+        0 0 50px var(--oracle-accent);
+    }
+  }
+  
+  /* Live Indicator */
+  .live-indicator {
+    position: relative;
+  }
+  
+  .live-indicator::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -15px;
+    width: 8px;
+    height: 8px;
+    background: hsl(0, 73%, 51%);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    animation: pulse 1s infinite;
+  }
+  
+  /* Hero Video Overlay - Professional Theme */
+  .hero-video-overlay {
+    background: linear-gradient(135deg, 
+      rgba(31, 38, 50, 0.8) 0%, 
+      rgba(91, 134, 174, 0.6) 50%, 
+      rgba(31, 38, 50, 0.9) 100%);
+  }
+  
+  /* Particle Effects - Professional Theme */
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(91, 134, 174, 0.6);
+    border-radius: 50%;
+    animation: particle linear infinite;
+  }
+  
+  /* Animations - Professional Theme */
+  @keyframes pulse-glow {
+    from { box-shadow: 0 0 20px rgba(91, 134, 174, 0.5); }
+    to { box-shadow: 0 0 40px rgba(91, 134, 174, 0.8), 0 0 60px rgba(134, 114, 178, 0.4); }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes particle {
+    0% { transform: translateY(100vh) scale(0); }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out;
+  }
+  
+  /* Additional Readability Fixes for Small Text */
+  .text-xs {
+    color: hsl(210, 20%, 90%) !important;
+    font-size: 0.8rem !important;
+  }
+  
+  .text-sm {
+    color: hsl(210, 22%, 92%) !important;
+    font-size: 0.9rem !important;
+  }
+  
+  /* Fix for specific component colors - Blue instead of green */
+  .text-green-400, .text-green-500 {
+    color: hsl(210, 65%, 65%) !important;  /* Championship blue */
+  }
+  
+  .text-red-400, .text-red-500 {
+    color: hsl(0, 60%, 70%) !important;
+  }
+  
+  .text-blue-400, .text-blue-500 {
+    color: hsl(210, 60%, 70%) !important;
+  }
+  
+  .text-purple-400, .text-purple-500 {
+    color: hsl(270, 50%, 75%) !important;
+  }
+  
+  .text-yellow-400, .text-yellow-500 {
+    color: hsl(45, 70%, 70%) !important;
+  }
+  
+  .text-orange-400, .text-orange-500 {
+    color: hsl(30, 60%, 70%) !important;
+  }
+  
+  /* Ensure all badges are readable */
+  [class*="badge"] {
+    font-weight: 600 !important;
+  }
+  
+  /* Card content readability */
+  [class*="card-content"] p,
+  [class*="card-content"] span,
+  [class*="card-content"] div {
+    color: hsl(210, 25%, 95%) !important;
+  }
+  
+  /* Fix button text on dark backgrounds */
+  button:not(.text-oracle-dark) {
+    color: white !important;
+  }
+  
+  /* Ensure sufficient contrast for all text */
+  
+/* ULTIMATE GLOBAL TEXT VISIBILITY OVERRIDES - APPLIED LAST */
+/* Forces ALL text to be bright and visible everywhere */
+body * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* Headings - Maximum Visibility */
+h1, .text-4xl, .text-5xl, .text-6xl {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 3px 10px rgba(0,0,0,1), 0 6px 20px rgba(0,0,0,0.7) !important;
+}
+
+h2, h3, .text-2xl, .text-3xl {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.95) !important;
+}
+
+/* All paragraph and general text */
+p, span, div, li, td, th, label {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.9) !important;
+}
+
+/* Links - bright and visible */
+a, a:visited {
+  color: #5CADFF !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8) !important;
+}
+
+a:hover {
+  color: #80C0FF !important;
+}
+
+/* Buttons and interactive elements */
+button, [role="button"], .btn {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9) !important;
+}
+
+/* Cards and containers */
+.card, [class*="card"] {
+  background: rgba(20, 20, 35, 0.9) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.card *, [class*="card"] * {
+  color: #FFFFFF !important;
+}
+
+/* Forms and inputs */
+input, textarea, select, [contenteditable] {
+  background: rgba(30, 30, 45, 0.95) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #B0B0B0 !important;
+}
+
+/* Tables */
+table, tr, td, th {
+  color: #FFFFFF !important;
+  border-color: rgba(255,255,255,0.2) !important;
+}
+
+/* Muted text - still visible but slightly dimmer */
+.text-muted, .text-muted-foreground, [class*="text-gray"] {
+  color: #E0E0E0 !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8) !important;
+}
+
+/* Small text - ensure it's readable */
+.text-xs, .text-sm, small {
+  color: #F0F0F0 !important;
+  font-weight: 500 !important;
+}
+
+/* Badges and labels */
+.badge, [class*="badge"] {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.9) !important;
+}
+
+/* Navigation and menus */
+nav *, [role="navigation"] *, .menu *, header * {
+  color: #FFFFFF !important;
+}
+
+/* Tooltips and popovers */
+[role="tooltip"], .tooltip, .popover {
+  background: rgba(40, 40, 55, 0.98) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+}
+
+/* Code blocks */
+code, pre {
+  color: #70FF70 !important;
+  background: rgba(20, 20, 30, 0.95) !important;
+}
+
+/* Status indicators */
+.text-green-500, .text-success {
+  color: #50FF50 !important;
+}
+
+.text-red-500, .text-danger, .text-destructive {
+  color: #FF5050 !important;
+}
+
+.text-yellow-500, .text-warning {
+  color: #FFD700 !important;
+}
+
+/* Absolutely force white text on dark backgrounds */
+.bg-black *, .bg-gray-900 *, .bg-gray-800 *, [class*="dark"] * {
+  color: #FFFFFF !important;
+}
+  .min-h-screen * {
+    min-color-contrast: 4.5;
+  }
+}
+
+/* Mobile Authentication Page Optimizations */
+@media (max-width: 768px) {
+  .mobile-safe-area {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    min-height: 100dvh; /* Use dynamic viewport height for mobile */
+  }
+  
+  /* Ultra-compact form styling for mobile */
+  .auth-mobile-compact {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  
+  .auth-mobile-compact .space-y-3 > * + * {
+    margin-top: 0.5rem !important;
+  }
+  
+  .auth-mobile-compact .space-y-2 > * + * {
+    margin-top: 0.375rem !important;
+  }
+  
+  .auth-mobile-compact .space-y-1 > * + * {
+    margin-top: 0.25rem !important;
+  }
+  
+  .auth-mobile-compact .space-y-0\.5 > * + * {
+    margin-top: 0.125rem !important;
+  }
+  
+  /* Ensure no text overflow on tiny screens */
+  .auth-mobile-compact input {
+    font-size: 12px !important;
+    padding: 0.375rem !important;
+  }
+  
+  .auth-mobile-compact label {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+}
