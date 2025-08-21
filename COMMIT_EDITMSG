@@ -1,0 +1,8 @@
+Improve login flow to prevent repeated redirection to login screen
+
+Adjusted authentication hook to include retry logic and cache management. Modified the auth page to invalidate and refetch user data upon successful login or signup, and introduced a small delay before redirecting to the home page to ensure session stability.
+
+Replit-Commit-Author: Agent
+Replit-Commit-Session-Id: 2319d548-52a9-4b6e-b277-2118f4a0e60e
+Replit-Commit-Checkpoint-Type: full_checkpoint
+Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/83002ebf-6293-4e6c-9c79-f8bd19e7b46c/2319d548-52a9-4b6e-b277-2118f4a0e60e/sko4a7C
