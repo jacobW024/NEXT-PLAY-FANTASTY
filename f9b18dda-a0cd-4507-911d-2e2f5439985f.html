@@ -1,0 +1,881 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridiron Oracle - Your Path to Fantasy Football Victory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'oracle-green': {
+                        50: '#f0f7f0',
+                        100: '#dcecdc',
+                        200: '#bad9ba',
+                        300: '#8fc08f',
+                        400: '#5fa25f',
+                        500: '#4a7c2a',
+                        600: '#3a5f20',
+                        700: '#2d5016',
+                        800: '#25401b',
+                        900: '#1a2d13',
+                    },
+                    'oracle-cream': {
+                        50: '#fefefe',
+                        100: '#f8f5f0',
+                        200: '#f5f1e8',
+                        300: '#f0ebd8',
+                        400: '#e8dcc0',
+                        500: '#ddc999',
+                        600: '#c4a866',
+                        700: '#a08a51',
+                        800: '#7d6b3e',
+                        900: '#5f512e',
+                    }
+                },
+                fontFamily: {
+                    'display': ['Inter', 'system-ui', 'sans-serif'],
+                },
+                animation: {
+                    'pulse-green': 'pulse-green 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    'glow': 'glow 2s ease-in-out infinite alternate',
+                }
+            }
+        }
+    };
+    </script>
+    <style>
+        @keyframes pulse-green {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(74, 124, 42, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 20px rgba(74, 124, 42, 0);
+            }
+        }
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(74, 124, 42, 0.5);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(74, 124, 42, 0.8);
+            }
+        }
+        .oracle-gradient {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2a 50%, #2d5016 100%);
+        }
+        .shield-card {
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-b from-gray-900 via-gray-800 to-oracle-green-900 text-oracle-cream-100 font-display">
+    
+    <!-- @COMPONENT: Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-oracle-green-700/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <img src="attached_assets/be5bff6f-4c5c-48b6-b931-54f368860277_1754593808915.png" alt="Gridiron Oracle Logo" class="h-12 w-auto">
+                    <span class="text-xl font-bold text-oracle-cream-100">Gridiron Oracle</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#predictions" class="text-oracle-cream-200 hover:text-oracle-green-400 transition-colors">Predictions</a>
+                    <a href="#strategies" class="text-oracle-cream-200 hover:text-oracle-green-400 transition-colors">Strategies</a>
+                    <a href="#pricing" class="text-oracle-cream-200 hover:text-oracle-green-400 transition-colors">Pricing</a>
+                    <button class="bg-oracle-green-600 hover:bg-oracle-green-500 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 animate-pulse-green">
+                        Start Winning
+                    </button>
+                </div>
+                <button class="md:hidden text-oracle-cream-100">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Stadium background with overlay -->
+        <!-- Dramatic stadium lights background with bright illumination -->
+        <div 
+            class="absolute inset-0 z-0"
+            style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(45, 80, 22, 0.8)), url('attached_assets/field2017034_1754593469942.jpg'); background-size: cover; background-position: center; background-attachment: fixed;"
+        ></div>
+        
+        <!-- Animated light beams -->
+        <div class="absolute inset-0 z-1">
+            <div class="absolute top-0 left-1/4 w-2 h-full bg-gradient-to-b from-oracle-green-400/30 to-transparent transform rotate-12"></div>
+            <div class="absolute top-0 right-1/4 w-2 h-full bg-gradient-to-b from-oracle-green-400/30 to-transparent transform -rotate-12"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 text-center">
+            <div class="mb-8">
+                <img src="attached_assets/be5bff6f-4c5c-48b6-b931-54f368860277_1754593808915.png" alt="Gridiron Oracle Logo" class="h-24 w-auto mx-auto mb-6 animate-glow">
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-glow">
+                <span class="text-oracle-cream-100">GRIDIRON</span>
+                <span class="text-oracle-green-400">ORACLE</span>
+            </h1>
+            
+            <p class="text-2xl md:text-3xl text-oracle-green-300 font-semibold mb-4">
+                Your Path to Fantasy Football Victory
+            </p>
+            
+            <p class="text-lg md:text-xl text-oracle-cream-200 mb-8 max-w-3xl mx-auto">
+                Unlock championship-level insights with our AI-powered predictions. Join thousands of winners who trust the Oracle for their fantasy success.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                <button class="bg-oracle-green-600 hover:bg-oracle-green-500 text-white px-8 py-4 rounded-full text-lg font-bold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-trophy mr-2"></i>
+                    Start Your Victory Journey
+                </button>
+                <button class="border-2 border-oracle-cream-300 hover:border-oracle-green-400 text-oracle-cream-100 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                    <i class="fas fa-play mr-2"></i>
+                    Watch Oracle in Action
+                </button>
+            </div>
+
+            <!-- Live Stats Ticker -->
+            <div class="oracle-gradient rounded-full px-6 py-3 inline-flex items-center space-x-6 text-sm font-semibold">
+                <div class="flex items-center">
+                    <span class="text-oracle-cream-100">Live Oracle Insights:</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-chart-line text-oracle-green-300"></i>
+                    <span>87% Win Rate This Week</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-users text-oracle-green-300"></i>
+                    <span>12,847 Active Oracles</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-fire text-orange-400"></i>
+                    <span>Hot Streak: 23 Games</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Oracle Predictions Section -->
+    <section id="predictions" class="py-20 bg-gray-900/90">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-oracle-cream-100 mb-6">
+                    Oracle <span class="text-oracle-green-400">Predictions</span>
+                </h2>
+                <p class="text-xl text-oracle-cream-200 max-w-3xl mx-auto">
+                    Our AI analyzes thousands of data points to deliver championship-winning insights
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Prediction Card 1 -->
+                <div class="shield-card bg-gradient-to-br from-oracle-green-800/50 to-oracle-green-900/50 p-6 border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-oracle-cream-100">Weekly Predictions</h3>
+                        <div class="bg-oracle-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            92% Accuracy
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-black/30 rounded-lg">
+                            <span class="text-oracle-cream-200">Josh Allen</span>
+                            <span class="text-oracle-green-400 font-bold">Start</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-black/30 rounded-lg">
+                            <span class="text-oracle-cream-200">Christian McCaffrey</span>
+                            <span class="text-oracle-green-400 font-bold">Start</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-black/30 rounded-lg">
+                            <span class="text-oracle-cream-200">Mike Evans</span>
+                            <span class="text-red-400 font-bold">Sit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Prophecies -->
+                <div class="shield-card bg-gradient-to-br from-oracle-green-800/50 to-oracle-green-900/50 p-6 border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-oracle-cream-100">Hidden Prophecies</h3>
+                        <i class="fas fa-eye text-oracle-green-400 text-xl"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-black/30 rounded-lg">
+                            <div class="text-oracle-cream-200 text-sm mb-1">Sleeper Pick</div>
+                            <div class="text-oracle-green-400 font-bold">Rashee Rice</div>
+                            <div class="text-xs text-oracle-cream-300 mt-1">WR - Chiefs</div>
+                        </div>
+                        <div class="p-3 bg-black/30 rounded-lg">
+                            <div class="text-oracle-cream-200 text-sm mb-1">Breakout Alert</div>
+                            <div class="text-oracle-green-400 font-bold">Jayden Daniels</div>
+                            <div class="text-xs text-oracle-cream-300 mt-1">QB - Commanders</div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 bg-oracle-green-600 hover:bg-oracle-green-500 text-white py-2 rounded-lg font-semibold transition-colors">
+                        Unlock More Prophecies
+                    </button>
+                </div>
+
+                <!-- Oracle Score -->
+                <div class="shield-card bg-gradient-to-br from-oracle-green-800/50 to-oracle-green-900/50 p-6 border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-oracle-cream-100">Oracle Score</h3>
+                        <div class="text-2xl font-bold text-oracle-green-400">9.2</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm text-oracle-cream-200 mb-1">
+                            <span>Confidence Level</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-oracle-green-400 h-2 rounded-full" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-oracle-cream-300">
+                        This week's matchup analysis shows exceptional value opportunities across multiple positions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature Grid -->
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center p-6 bg-black/30 rounded-xl border border-oracle-green-700/30">
+                    <i class="fas fa-brain text-4xl text-oracle-green-400 mb-4"></i>
+                    <h4 class="text-lg font-bold text-oracle-cream-100 mb-2">AI Predictions</h4>
+                    <p class="text-sm text-oracle-cream-300">Advanced machine learning algorithms</p>
+                </div>
+                <div class="text-center p-6 bg-black/30 rounded-xl border border-oracle-green-700/30">
+                    <i class="fas fa-chart-line text-4xl text-oracle-green-400 mb-4"></i>
+                    <h4 class="text-lg font-bold text-oracle-cream-100 mb-2">Live Analytics</h4>
+                    <p class="text-sm text-oracle-cream-300">Real-time performance tracking</p>
+                </div>
+                <div class="text-center p-6 bg-black/30 rounded-xl border border-oracle-green-700/30">
+                    <i class="fas fa-exchange-alt text-4xl text-oracle-green-400 mb-4"></i>
+                    <h4 class="text-lg font-bold text-oracle-cream-100 mb-2">Trade Advisor</h4>
+                    <p class="text-sm text-oracle-cream-300">Optimal trade recommendations</p>
+                </div>
+                <div class="text-center p-6 bg-black/30 rounded-xl border border-oracle-green-700/30">
+                    <i class="fas fa-trophy text-4xl text-oracle-green-400 mb-4"></i>
+                    <h4 class="text-lg font-bold text-oracle-cream-100 mb-2">Victory Path</h4>
+                    <p class="text-sm text-oracle-cream-300">Personalized championship strategy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Oracle Predictions Section -->
+
+    <!-- @COMPONENT: Strategies Section -->
+    <section id="strategies" class="py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-oracle-cream-100 mb-6">
+                    Master <span class="text-oracle-green-400">Strategies</span>
+                </h2>
+                <p class="text-xl text-oracle-cream-200 max-w-3xl mx-auto">
+                    Dominate every league format with our specialized Oracle strategies
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- PPR Strategy -->
+                <div class="bg-gradient-to-br from-oracle-green-800/40 to-black/40 p-8 rounded-2xl border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-oracle-green-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-football-ball text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100">PPR Mastery</h3>
+                    </div>
+                    <p class="text-oracle-cream-200 mb-6">
+                        Maximize points-per-reception leagues with our specialized targeting algorithms and reception-heavy player analytics.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Reception prediction modeling
+                        </li>
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Target share analysis
+                        </li>
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Slot receiver values
+                        </li>
+                    </ul>
+                    <button class="w-full bg-oracle-green-600 hover:bg-oracle-green-500 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Master PPR Strategy
+                    </button>
+                </div>
+
+                <!-- Dynasty Strategy -->
+                <div class="bg-gradient-to-br from-oracle-green-800/40 to-black/40 p-8 rounded-2xl border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-oracle-green-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-crown text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100">Dynasty Empire</h3>
+                    </div>
+                    <p class="text-oracle-cream-200 mb-6">
+                        Build a fantasy dynasty with long-term value analysis, rookie projections, and aging curve insights.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Rookie value projections
+                        </li>
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Aging curve analysis
+                        </li>
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Dynasty trade values
+                        </li>
+                    </ul>
+                    <button class="w-full bg-oracle-green-600 hover:bg-oracle-green-500 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Build Your Dynasty
+                    </button>
+                </div>
+
+                <!-- Best Ball Strategy -->
+                <div class="bg-gradient-to-br from-oracle-green-800/40 to-black/40 p-8 rounded-2xl border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-oracle-green-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-bullseye text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100">Best Ball Domination</h3>
+                    </div>
+                    <p class="text-oracle-cream-200 mb-6">
+                        Perfect your draft strategy with our best ball optimization algorithms and correlation analysis.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Draft optimization engine
+                        </li>
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Correlation strategies
+                        </li>
+                        <li class="flex items-center text-oracle-cream-300">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Late-round value mining
+                        </li>
+                    </ul>
+                    <button class="w-full bg-oracle-green-600 hover:bg-oracle-green-500 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Master Best Ball
+                    </button>
+                </div>
+
+                <!-- League Size Strategies -->
+                <div class="bg-gradient-to-br from-oracle-green-800/40 to-black/40 p-8 rounded-2xl border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-oracle-green-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-users text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100">League Size Mastery</h3>
+                    </div>
+                    <p class="text-oracle-cream-200 mb-6">
+                        Adapt your strategy for 8, 10, 12, or 14-team leagues with position scarcity analysis.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 mb-6">
+                        <div class="text-center p-3 bg-oracle-green-600/20 rounded-lg">
+                            <div class="text-oracle-green-400 font-bold">8-Team</div>
+                            <div class="text-xs text-oracle-cream-300">Superstar Focus</div>
+                        </div>
+                        <div class="text-center p-3 bg-oracle-green-600/20 rounded-lg">
+                            <div class="text-oracle-green-400 font-bold">10-Team</div>
+                            <div class="text-xs text-oracle-cream-300">Balanced Build</div>
+                        </div>
+                        <div class="text-center p-3 bg-oracle-green-600/20 rounded-lg">
+                            <div class="text-oracle-green-400 font-bold">12-Team</div>
+                            <div class="text-xs text-oracle-cream-300">Value Hunting</div>
+                        </div>
+                        <div class="text-center p-3 bg-oracle-green-600/20 rounded-lg">
+                            <div class="text-oracle-green-400 font-bold">14-Team</div>
+                            <div class="text-xs text-oracle-cream-300">Deep Sleepers</div>
+                        </div>
+                    </div>
+                    <button class="w-full bg-oracle-green-600 hover:bg-oracle-green-500 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Size Your Strategy
+                    </button>
+                </div>
+
+                <!-- Oracle Coach -->
+                <div class="bg-gradient-to-br from-oracle-green-800/40 to-black/40 p-8 rounded-2xl border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-oracle-green-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-robot text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100">Oracle Coach AI</h3>
+                    </div>
+                    <p class="text-oracle-cream-200 mb-6">
+                        Your personal AI fantasy football coach providing real-time advice and personalized strategies.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center text-oracle-cream-300">
+                            <div class="w-2 h-2 bg-oracle-green-400 rounded-full mr-3"></div>
+                            24/7 AI assistance
+                        </div>
+                        <div class="flex items-center text-oracle-cream-300">
+                            <div class="w-2 h-2 bg-oracle-green-400 rounded-full mr-3"></div>
+                            Personalized recommendations
+                        </div>
+                        <div class="flex items-center text-oracle-cream-300">
+                            <div class="w-2 h-2 bg-oracle-green-400 rounded-full mr-3"></div>
+                            Live game analysis
+                        </div>
+                    </div>
+                    <button class="w-full bg-oracle-green-600 hover:bg-oracle-green-500 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Get AI Coach
+                    </button>
+                </div>
+
+                <!-- Trade Calculator -->
+                <div class="bg-gradient-to-br from-oracle-green-800/40 to-black/40 p-8 rounded-2xl border border-oracle-green-600/30 hover:border-oracle-green-400/50 transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-oracle-green-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-calculator text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100">Oracle Trade Advisor</h3>
+                    </div>
+                    <p class="text-oracle-cream-200 mb-6">
+                        Advanced trade calculator with fair value analysis, team need assessment, and win probability impact.
+                    </p>
+                    <div class="bg-black/40 rounded-lg p-4 mb-6">
+                        <div class="text-sm text-oracle-cream-300 mb-2">Latest Trade Analysis:</div>
+                        <div class="text-oracle-green-400 font-semibold">CMC + Diggs → Jefferson + Jacobs</div>
+                        <div class="text-xs text-oracle-cream-400">Oracle Rating: +2.3 pts/week</div>
+                    </div>
+                    <button class="w-full bg-oracle-green-600 hover:bg-oracle-green-500 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Analyze Trades
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Strategies Section -->
+
+    <!-- @COMPONENT: Pricing Section -->
+    <section id="pricing" class="py-20 bg-gradient-to-b from-black to-oracle-green-900/20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-oracle-cream-100 mb-6">
+                    Choose Your <span class="text-oracle-green-400">Oracle Tier</span>
+                </h2>
+                <p class="text-xl text-oracle-cream-200 max-w-3xl mx-auto">
+                    Unlock your path to fantasy football victory with Oracle-powered insights
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Apprentice Oracle -->
+                <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 p-8 rounded-2xl border border-gray-600/30 hover:border-oracle-green-400/50 transition-all duration-300">
+                    <div class="text-center mb-8">
+                        <div class="bg-gray-600 p-4 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100 mb-2">Apprentice Oracle</h3>
+                        <div class="text-4xl font-bold text-oracle-cream-100 mb-1">$19<span class="text-lg font-normal">/month</span></div>
+                        <div class="text-oracle-cream-300 text-sm">Perfect for beginners</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Weekly predictions & rankings
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Basic Oracle Score analysis
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Standard league strategies
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Email support
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Mobile app access
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-700 hover:bg-oracle-green-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Start Your Journey
+                    </button>
+                </div>
+
+                <!-- Master Oracle (Popular) -->
+                <div class="bg-gradient-to-br from-oracle-green-800/50 to-oracle-green-900/50 p-8 rounded-2xl border-2 border-oracle-green-400 hover:border-oracle-green-300 transition-all duration-300 transform scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <div class="bg-oracle-green-400 text-black px-6 py-2 rounded-full text-sm font-bold">
+                            MOST POPULAR
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mb-8 mt-4">
+                        <div class="bg-oracle-green-600 p-4 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100 mb-2">Master Oracle</h3>
+                        <div class="text-4xl font-bold text-oracle-cream-100 mb-1">$49<span class="text-lg font-normal">/month</span></div>
+                        <div class="text-oracle-green-300 text-sm">For serious competitors</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Everything in Apprentice
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            <strong>Hidden Prophecies</strong> sleeper picks
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Oracle Trade Advisor
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Advanced league strategies
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Daily breaking news alerts
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-oracle-green-400 mr-3"></i>
+                            Priority support
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-oracle-green-500 hover:bg-oracle-green-400 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Become a Master Oracle
+                    </button>
+                </div>
+
+                <!-- Supreme Oracle -->
+                <div class="bg-gradient-to-br from-yellow-800/30 to-orange-900/30 p-8 rounded-2xl border border-yellow-500/30 hover:border-yellow-400/50 transition-all duration-300">
+                    <div class="text-center mb-8">
+                        <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 p-4 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-crown text-2xl text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100 mb-2">Supreme Oracle</h3>
+                        <div class="text-4xl font-bold text-oracle-cream-100 mb-1">$99<span class="text-lg font-normal">/month</span></div>
+                        <div class="text-yellow-400 text-sm">Championship level</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-yellow-400 mr-3"></i>
+                            Everything in Master
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-yellow-400 mr-3"></i>
+                            <strong>Oracle Coach AI</strong> personal assistant
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-yellow-400 mr-3"></i>
+                            Live game optimization
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-yellow-400 mr-3"></i>
+                            Custom league analysis
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-yellow-400 mr-3"></i>
+                            White-glove onboarding
+                        </li>
+                        <li class="flex items-center text-oracle-cream-200">
+                            <i class="fas fa-check text-yellow-400 mr-3"></i>
+                            Direct Oracle hotline
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black py-3 rounded-lg font-semibold transition-colors">
+                        Ascend to Supreme Oracle
+                    </button>
+                </div>
+            </div>
+
+            <!-- Money-back guarantee -->
+            <div class="text-center mt-12">
+                <div class="inline-flex items-center bg-oracle-green-600/20 border border-oracle-green-400/30 rounded-full px-6 py-3">
+                    <i class="fas fa-shield-check text-oracle-green-400 mr-3"></i>
+                    <span class="text-oracle-cream-100 font-semibold">30-Day Victory Guarantee or Your Money Back</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Pricing Section -->
+
+    <!-- @COMPONENT: Success Stories -->
+    <section class="py-20 bg-gradient-to-b from-oracle-green-900/20 to-black">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-oracle-cream-100 mb-6">
+                    Oracle Hall of <span class="text-oracle-green-400">Champions</span>
+                </h2>
+                <p class="text-xl text-oracle-cream-200 max-w-3xl mx-auto">
+                    Join thousands who've claimed their fantasy football crowns with Oracle guidance
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Trophy room with championship celebration image -->
+                <!-- Fantasy football celebration with confetti and trophy -->
+                <div 
+                    class="relative rounded-2xl overflow-hidden h-80"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(45, 80, 22, 0.8)), url('attached_assets/1000_F_765192001_wiMfVepm6rpK5LvcHgdoLNu7TcvNplmM_1754593469941.jpg'); background-size: cover; background-position: center;"
+                >
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-trophy text-6xl text-yellow-400 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-oracle-cream-100 mb-2">12,847</h3>
+                            <p class="text-oracle-green-300 font-semibold">Champions This Season</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Golden trophy on football field -->
+                <div 
+                    class="relative rounded-2xl overflow-hidden h-80"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(45, 80, 22, 0.8)), url('attached_assets/american-football-stadium-arena-ball-trophy-cup-green-grass-illumination-night-d-rendering-112017034_1754593469942.jpg'); background-size: cover; background-position: center;"
+                >
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-chart-line text-6xl text-oracle-green-400 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-oracle-cream-100 mb-2">89.3%</h3>
+                            <p class="text-oracle-green-300 font-semibold">Average Win Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-oracle-green-800/40 to-black/40 p-8 rounded-2xl border border-oracle-green-600/30">
+                    <div class="text-center mb-6">
+                        <div class="bg-oracle-green-600 p-3 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-dollar-sign text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-oracle-cream-100 mb-2">$2.8M+</h3>
+                        <p class="text-oracle-green-300 font-semibold">Total Winnings by Oracle Users</p>
+                    </div>
+                    <p class="text-oracle-cream-300 text-center">
+                        Our community has earned millions in prize money across all fantasy formats this season.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-black/40 p-6 rounded-xl border border-oracle-green-700/30">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-oracle-green-600 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold">MJ</span>
+                        </div>
+                        <div>
+                            <div class="text-oracle-cream-100 font-semibold">Marcus Johnson</div>
+                            <div class="text-oracle-cream-300 text-sm">3x League Champion</div>
+                        </div>
+                    </div>
+                    <p class="text-oracle-cream-200 mb-4">
+                        "The Oracle's hidden prophecies helped me identify breakout players three weeks before anyone else. Won my league by 47 points!"
+                    </p>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="text-oracle-cream-300 ml-2 text-sm">5.0/5</span>
+                    </div>
+                </div>
+
+                <div class="bg-black/40 p-6 rounded-xl border border-oracle-green-700/30">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-oracle-green-600 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold">SR</span>
+                        </div>
+                        <div>
+                            <div class="text-oracle-cream-100 font-semibold">Sarah Rodriguez</div>
+                            <div class="text-oracle-cream-300 text-sm">Dynasty League Dominator</div>
+                        </div>
+                    </div>
+                    <p class="text-oracle-cream-200 mb-4">
+                        "The dynasty strategies are incredible. I've been building a championship roster for 3 years using Oracle insights. Finally paid off with the title!"
+                    </p>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="text-oracle-cream-300 ml-2 text-sm">5.0/5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Success Stories -->
+
+    <!-- @COMPONENT: CTA Section -->
+    <section class="py-20 bg-gradient-to-t from-oracle-green-900 to-black">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <img src="attached_assets/be5bff6f-4c5c-48b6-b931-54f368860277_1754593808915.png" alt="Gridiron Oracle Logo" class="h-20 w-auto mx-auto mb-8 animate-glow">
+            
+            <h2 class="text-4xl md:text-6xl font-bold text-oracle-cream-100 mb-6">
+                Your Championship <span class="text-oracle-green-400">Awaits</span>
+            </h2>
+            
+            <p class="text-xl text-oracle-cream-200 mb-8 max-w-3xl mx-auto">
+                Join the Oracle revolution and transform your fantasy football game. The path to victory starts here.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+                <button class="bg-oracle-green-600 hover:bg-oracle-green-500 text-white px-8 py-4 rounded-full text-lg font-bold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-crown mr-2"></i>
+                    Claim Your Victory
+                </button>
+                <button class="border-2 border-oracle-cream-300 hover:border-oracle-green-400 text-oracle-cream-100 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300">
+                    <i class="fas fa-shield-alt mr-2"></i>
+                    Start Free Trial
+                </button>
+            </div>
+
+            <div class="flex items-center justify-center space-x-8 text-sm text-oracle-cream-300">
+                <div class="flex items-center">
+                    <i class="fas fa-shield-check text-oracle-green-400 mr-2"></i>
+                    <span>30-Day Guarantee</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-users text-oracle-green-400 mr-2"></i>
+                    <span>12,847+ Champions</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-star text-oracle-green-400 mr-2"></i>
+                    <span>4.9/5 Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CTA Section -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-black py-12 border-t border-oracle-green-700/30">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <img src="attached_assets/be5bff6f-4c5c-48b6-b931-54f368860277_1754593808915.png" alt="Gridiron Oracle Logo" class="h-12 w-auto">
+                        <span class="text-xl font-bold text-oracle-cream-100">Gridiron Oracle</span>
+                    </div>
+                    <p class="text-oracle-cream-300 mb-4 max-w-md">
+                        Your ultimate AI-powered fantasy football companion. Unlock championship-level insights and dominate your leagues with Oracle precision.
+                    </p>
+                    <div class="text-sm text-oracle-green-400 font-semibold">
+                        Your Path to Fantasy Football Victory
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-oracle-cream-100 font-bold mb-4">Products</h4>
+                    <ul class="space-y-2 text-oracle-cream-300">
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Oracle Predictions</a></li>
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Hidden Prophecies</a></li>
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Trade Advisor</a></li>
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Oracle Coach AI</a></li>
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Mobile App</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-oracle-cream-100 font-bold mb-4">Support</h4>
+                    <ul class="space-y-2 text-oracle-cream-300">
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-oracle-green-400 transition-colors">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-oracle-green-700/30 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-oracle-cream-400 text-sm mb-4 md:mb-0">
+                    © 2024 Gridiron Oracle. All rights reserved. Dominate your leagues responsibly.
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-oracle-cream-400 hover:text-oracle-green-400 transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-oracle-cream-400 hover:text-oracle-green-400 transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-oracle-cream-400 hover:text-oracle-green-400 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-oracle-cream-400 hover:text-oracle-green-400 transition-colors">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- Floating Action Button for Mobile -->
+    <div class="fixed bottom-6 right-6 z-50 md:hidden">
+        <button class="bg-oracle-green-600 hover:bg-oracle-green-500 text-white p-4 rounded-full shadow-lg animate-pulse-green">
+            <i class="fas fa-crown text-xl"></i>
+        </button>
+    </div>
+
+    <script>
+        // Simple scroll animations and interactivity
+        (function() {
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add scroll effect to navigation
+            let lastScrollTop = 0;
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('nav');
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    nav.style.transform = 'translateY(-100%)';
+                } else {
+                    nav.style.transform = 'translateY(0)';
+                }
+                lastScrollTop = scrollTop;
+            });
+
+            // TODO: Implement real subscription logic, payment processing
+            // TODO: Connect to AI prediction APIs and real-time sports data
+            // TODO: Implement user authentication and account management
+            // TODO: Add real-time notifications and alerts system
+            // TODO: Connect mobile app functionality
+        })();
+    </script>
+</body>
+</html>

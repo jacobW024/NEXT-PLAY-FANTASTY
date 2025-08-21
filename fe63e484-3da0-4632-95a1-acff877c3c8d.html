@@ -1,0 +1,807 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridiron Oracle - Premium Fantasy Football Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'oracle-dark': '#0A0A0A',
+                        'oracle-green': '#1B4332',
+                        'oracle-emerald': '#40916C',
+                        'oracle-light': '#F8F9FA',
+                        'oracle-gold': '#FFD60A',
+                        'oracle-red': '#DC2626'
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'monospace'],
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                        'float': 'float 3s ease-in-out infinite',
+                        'slide-up': 'slide-up 0.8s ease-out',
+                        'count-up': 'count-up 2s ease-out',
+                        'particle': 'particle 20s linear infinite'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px rgba(64, 145, 108, 0.5); }
+            to { box-shadow: 0 0 40px rgba(64, 145, 108, 0.8), 0 0 60px rgba(64, 145, 108, 0.4); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes particle {
+            0% { transform: translateY(100vh) scale(0); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+        
+        .glass-morphism {
+            background: rgba(248, 249, 250, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(248, 249, 250, 0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(27, 67, 50, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(64, 145, 108, 0.2);
+        }
+        
+        .hover-tilt {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-tilt:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) scale(1.02);
+        }
+        
+        .neon-border {
+            border: 2px solid transparent;
+            background: linear-gradient(145deg, rgba(64, 145, 108, 0.2), rgba(255, 214, 10, 0.1)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: exclude;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(64, 145, 108, 0.6);
+            border-radius: 50%;
+            animation: particle linear infinite;
+        }
+        
+        .live-indicator {
+            position: relative;
+        }
+        
+        .live-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -15px;
+            width: 8px;
+            height: 8px;
+            background: #DC2626;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            animation: pulse 1s infinite;
+        }
+        
+        .hero-video-overlay {
+            background: linear-gradient(135deg, 
+                rgba(10, 10, 10, 0.8) 0%, 
+                rgba(27, 67, 50, 0.6) 50%, 
+                rgba(10, 10, 10, 0.9) 100%);
+        }
+        
+        .prediction-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .prediction-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(64, 145, 108, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-oracle-dark text-oracle-light font-inter overflow-x-hidden">
+    <!-- Particle Background -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="particle" style="left: 10%; animation-delay: 0s; animation-duration: 15s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s; animation-duration: 18s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s; animation-duration: 20s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 1s; animation-duration: 16s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 3s; animation-duration: 19s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5s; animation-duration: 17s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 2.5s; animation-duration: 21s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 4.5s; animation-duration: 14s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 1.5s; animation-duration: 22s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <!-- @COMPONENT: NavigationBar [floating glass morphism nav] -->
+    <nav class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 glass-morphism rounded-2xl px-8 py-4 animate-slide-up">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="attached_assets/be5bff6f-4c5c-48b6-b931-54f368860277_1754593808915.png" alt="Gridiron Oracle Logo" class="h-10 w-10" />
+                <span class="font-orbitron font-bold text-xl text-oracle-emerald">GRIDIRON ORACLE</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#predictions" class="hover:text-oracle-emerald transition-colors">Predictions</a>
+                <a href="#analytics" class="hover:text-oracle-emerald transition-colors">Analytics</a>
+                <a href="#pricing" class="hover:text-oracle-emerald transition-colors">Pricing</a>
+                <span class="live-indicator text-oracle-red font-semibold">LIVE</span>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="px-4 py-2 text-sm bg-oracle-emerald hover:bg-opacity-80 rounded-lg transition-all hover:shadow-lg hover:shadow-oracle-emerald/30">
+                    Sign In
+                </button>
+                <button class="px-4 py-2 text-sm bg-oracle-gold text-oracle-dark hover:bg-opacity-90 rounded-lg font-semibold transition-all hover:shadow-lg hover:shadow-oracle-gold/40">
+                    Start Free Trial
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: NavigationBar -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [video background with glass overlay] -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Stadium lights background with dramatic lighting -->
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('attached_assets/field2017034_1754593469942.jpg');"></div>
+        <div class="absolute inset-0 hero-video-overlay"></div>
+        
+        <div class="relative z-10 text-center max-w-6xl mx-auto px-6 animate-slide-up">
+            <div class="mb-8">
+                <span class="inline-flex items-center px-4 py-2 glass-dark rounded-full text-sm font-medium text-oracle-gold mb-6">
+                    <i class="fas fa-trophy mr-2"></i>
+                    #1 Fantasy Football Intelligence Platform
+                </span>
+            </div>
+            
+            <h1 class="font-orbitron font-black text-5xl md:text-7xl lg:text-8xl mb-6 leading-tight">
+                DOMINATE YOUR
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-oracle-emerald to-oracle-gold animate-pulse-glow">
+                    LEAGUE
+                </span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                AI-powered predictions, real-time analytics, and championship-winning insights. 
+                Join 50,000+ fantasy champions making $10,000+ per season.
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-6 mb-12">
+                <button class="px-8 py-4 bg-oracle-emerald hover:bg-opacity-90 rounded-xl text-lg font-semibold transition-all transform hover:scale-105 hover:shadow-2xl hover:shadow-oracle-emerald/40 animate-pulse-glow">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Start Winning Today
+                </button>
+                <button class="px-8 py-4 glass-morphism hover:bg-opacity-20 rounded-xl text-lg font-semibold transition-all transform hover:scale-105 border border-oracle-emerald/30">
+                    <i class="fas fa-play mr-2"></i>
+                    Watch Demo
+                </button>
+            </div>
+            
+            <!-- Live Stats Ticker -->
+            <div class="glass-dark rounded-2xl p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="text-3xl font-orbitron font-bold text-oracle-emerald" data-bind="stats.accuracy">94.7%</div>
+                    <div class="text-sm text-gray-400">Prediction Accuracy</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-orbitron font-bold text-oracle-gold" data-bind="stats.users">$50,000+</div>
+                    <div class="text-sm text-gray-400">Avg User Winnings</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-orbitron font-bold text-oracle-light" data-bind="stats.championships">12,450</div>
+                    <div class="text-sm text-gray-400">Championships Won</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-orbitron font-bold text-oracle-red live-indicator" data-bind="stats.live">LIVE</div>
+                    <div class="text-sm text-gray-400">Real-Time Updates</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- Oracle Command Center Preview -->
+    <!-- @COMPONENT: DashboardPreview [interactive 3D cards showcase] -->
+    <section class="py-20 px-6" id="predictions">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl mb-6">
+                    ORACLE COMMAND CENTER
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Real-time AI predictions, advanced analytics, and championship-winning insights all in one premium dashboard.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Live Predictions Card -->
+                <div class="glass-morphism rounded-2xl p-6 hover-tilt prediction-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron font-bold text-xl">Live Predictions</h3>
+                        <span class="live-indicator text-oracle-red text-sm font-semibold">LIVE</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- @MAP: predictions.map(prediction => ( -->
+                        <div class="flex items-center justify-between p-3 bg-oracle-dark/30 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <!-- Player avatar placeholder from celebration image -->
+                                <div class="w-10 h-10 bg-gradient-to-br from-oracle-emerald to-oracle-gold rounded-full flex items-center justify-center">
+                                    <i class="fas fa-football-ball text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold" data-bind="prediction.player">Josh Allen</div>
+                                    <div class="text-sm text-gray-400" data-bind="prediction.position">QB - BUF</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-oracle-emerald font-bold" data-bind="prediction.points">28.4 pts</div>
+                                <div class="text-xs text-oracle-emerald" data-bind="prediction.confidence">96% confidence</div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                        
+                        <div class="flex items-center justify-between p-3 bg-oracle-dark/30 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-oracle-emerald to-oracle-gold rounded-full flex items-center justify-center">
+                                    <i class="fas fa-football-ball text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Derrick Henry</div>
+                                    <div class="text-sm text-gray-400">RB - TEN</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-oracle-gold font-bold">22.8 pts</div>
+                                <div class="text-xs text-oracle-gold">89% confidence</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-oracle-dark/30 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-oracle-emerald to-oracle-gold rounded-full flex items-center justify-center">
+                                    <i class="fas fa-football-ball text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Cooper Kupp</div>
+                                    <div class="text-sm text-gray-400">WR - LAR</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-oracle-emerald font-bold">19.2 pts</div>
+                                <div class="text-xs text-oracle-emerald">92% confidence</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 px-4 py-2 bg-oracle-emerald/20 hover:bg-oracle-emerald/30 rounded-lg text-oracle-emerald font-semibold transition-all">
+                        View All Predictions
+                    </button>
+                </div>
+                
+                <!-- Trade Analyzer Card -->
+                <div class="glass-morphism rounded-2xl p-6 hover-tilt prediction-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron font-bold text-xl">Trade Analyzer</h3>
+                        <i class="fas fa-exchange-alt text-oracle-gold"></i>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="text-center p-4 bg-oracle-dark/30 rounded-lg">
+                            <div class="text-sm text-gray-400 mb-2">Trade Impact Score</div>
+                            <div class="text-3xl font-orbitron font-bold text-oracle-emerald">+8.4</div>
+                            <div class="text-xs text-oracle-emerald">Excellent Trade</div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="text-center flex-1">
+                                <div class="text-sm text-gray-400">You Give</div>
+                                <div class="font-semibold">CMC + Kelce</div>
+                            </div>
+                            <i class="fas fa-arrow-right text-oracle-gold mx-4"></i>
+                            <div class="text-center flex-1">
+                                <div class="text-sm text-gray-400">You Get</div>
+                                <div class="font-semibold">Jefferson + Kittle</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <div class="text-gray-400">Weekly Boost</div>
+                                <div class="text-oracle-emerald">+3.2 pts</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-400">ROS Value</div>
+                                <div class="text-oracle-emerald">+12%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 px-4 py-2 bg-oracle-gold/20 hover:bg-oracle-gold/30 rounded-lg text-oracle-gold font-semibold transition-all">
+                        Analyze Trade
+                    </button>
+                </div>
+                
+                <!-- Performance Analytics Card -->
+                <div class="glass-morphism rounded-2xl p-6 hover-tilt prediction-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron font-bold text-xl">Your Performance</h3>
+                        <i class="fas fa-chart-line text-oracle-emerald"></i>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="text-center p-4 bg-oracle-dark/30 rounded-lg">
+                            <div class="text-sm text-gray-400 mb-2">Current Rank</div>
+                            <div class="text-3xl font-orbitron font-bold text-oracle-gold">#2</div>
+                            <div class="text-xs text-oracle-emerald">of 12 teams</div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="text-center p-3 bg-oracle-emerald/10 rounded-lg">
+                                <div class="text-oracle-emerald font-bold text-xl">8-2</div>
+                                <div class="text-gray-400">Record</div>
+                            </div>
+                            <div class="text-center p-3 bg-oracle-gold/10 rounded-lg">
+                                <div class="text-oracle-gold font-bold text-xl">1,247</div>
+                                <div class="text-gray-400">Points For</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="text-sm text-gray-400">Playoff Odds</div>
+                            <div class="text-2xl font-orbitron font-bold text-oracle-emerald">97.8%</div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 px-4 py-2 bg-oracle-emerald/20 hover:bg-oracle-emerald/30 rounded-lg text-oracle-emerald font-semibold transition-all">
+                        View Full Analytics
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Championship celebration background image -->
+            <div class="glass-dark rounded-3xl p-8 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20 bg-cover bg-center" style="background-image: url('attached_assets/1000_F_765192001_wiMfVepm6rpK5LvcHgdoLNu7TcvNplmM_1754593469941.jpg');"></div>
+                <div class="relative z-10 text-center">
+                    <h3 class="font-orbitron font-bold text-2xl md:text-3xl mb-4">
+                        Ready to Experience Championship-Level Intelligence?
+                    </h3>
+                    <p class="text-lg text-gray-300 mb-6">
+                        Join the platform that's helping fantasy players win $50,000+ per season
+                    </p>
+                    <button class="px-8 py-4 bg-oracle-gold text-oracle-dark hover:bg-opacity-90 rounded-xl text-lg font-bold transition-all transform hover:scale-105 hover:shadow-2xl hover:shadow-oracle-gold/40">
+                        <i class="fas fa-crown mr-2"></i>
+                        Upgrade to Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: DashboardPreview -->
+
+    <!-- Premium Pricing Tiers -->
+    <!-- @COMPONENT: PricingSection [animated tier cards with benefits] -->
+    <section class="py-20 px-6 bg-gradient-to-b from-oracle-dark to-oracle-green/10" id="pricing">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl mb-6">
+                    CHOOSE YOUR CHAMPIONSHIP TIER
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    From casual players to serious competitors. Every tier includes our core AI predictions.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Free Tier -->
+                <div class="glass-morphism rounded-2xl p-8 hover-tilt prediction-card relative">
+                    <div class="text-center mb-6">
+                        <h3 class="font-orbitron font-bold text-2xl mb-2">Rookie</h3>
+                        <div class="text-4xl font-orbitron font-black text-oracle-emerald mb-2">FREE</div>
+                        <div class="text-gray-400">Perfect for getting started</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-oracle-emerald mr-3"></i>
+                            <span>5 AI predictions per week</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-oracle-emerald mr-3"></i>
+                            <span>Basic player analysis</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-oracle-emerald mr-3"></i>
+                            <span>Weekly matchup insights</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-oracle-emerald mr-3"></i>
+                            <span>Community access</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full px-6 py-3 border-2 border-oracle-emerald text-oracle-emerald hover:bg-oracle-emerald hover:text-oracle-dark rounded-xl font-semibold transition-all">
+                        Start Free
+                    </button>
+                </div>
+                
+                <!-- Pro Tier - Featured -->
+                <div class="glass-morphism rounded-2xl p-8 hover-tilt prediction-card relative border-2 border-oracle-gold transform scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-oracle-gold text-oracle-dark px-4 py-2 rounded-full font-bold text-sm">
+                            MOST POPULAR
+                        </span>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <h3 class="font-orbitron font-bold text-2xl mb-2">Pro Oracle</h3>
+                        <div class="text-4xl font-orbitron font-black text-oracle-gold mb-2">$29<span class="text-lg">/mo</span></div>
+                        <div class="text-gray-400">For serious competitors</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-crown text-oracle-gold mr-3"></i>
+                            <span>Unlimited AI predictions</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-crown text-oracle-gold mr-3"></i>
+                            <span>Advanced trade analyzer</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-crown text-oracle-gold mr-3"></i>
+                            <span>Real-time injury alerts</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-crown text-oracle-gold mr-3"></i>
+                            <span>Lineup optimization</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-crown text-oracle-gold mr-3"></i>
+                            <span>Premium support</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full px-6 py-3 bg-oracle-gold text-oracle-dark hover:bg-opacity-90 rounded-xl font-bold transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-oracle-gold/40">
+                        Start Pro Trial
+                    </button>
+                </div>
+                
+                <!-- Elite Tier -->
+                <div class="glass-morphism rounded-2xl p-8 hover-tilt prediction-card relative">
+                    <div class="text-center mb-6">
+                        <h3 class="font-orbitron font-bold text-2xl mb-2">Elite Champion</h3>
+                        <div class="text-4xl font-orbitron font-black text-oracle-emerald mb-2">$99<span class="text-lg">/mo</span></div>
+                        <div class="text-gray-400">For championship winners</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-trophy text-oracle-emerald mr-3"></i>
+                            <span>Everything in Pro</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-trophy text-oracle-emerald mr-3"></i>
+                            <span>1-on-1 strategy calls</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-trophy text-oracle-emerald mr-3"></i>
+                            <span>Custom league analysis</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-trophy text-oracle-emerald mr-3"></i>
+                            <span>Draft assistance</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-trophy text-oracle-emerald mr-3"></i>
+                            <span>Exclusive insider reports</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full px-6 py-3 bg-oracle-emerald hover:bg-opacity-90 rounded-xl text-white font-bold transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-oracle-emerald/40">
+                        Go Elite
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-400 mb-4">All plans include 7-day money-back guarantee</p>
+                <div class="flex items-center justify-center space-x-6 text-sm">
+                    <span class="flex items-center">
+                        <i class="fas fa-shield-alt text-oracle-emerald mr-2"></i>
+                        Secure Payments
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-mobile-alt text-oracle-emerald mr-2"></i>
+                        Mobile Optimized
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-headset text-oracle-emerald mr-2"></i>
+                        24/7 Support
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: PricingSection -->
+
+    <!-- Success Stories -->
+    <!-- @COMPONENT: TestimonialsSection [social proof with earnings] -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl mb-6">
+                    CHAMPIONSHIP SUCCESS STORIES
+                </h2>
+                <p class="text-xl text-gray-400">
+                    Real users, real winnings, real championships
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- @MAP: testimonials.map(testimonial => ( -->
+                <div class="glass-morphism rounded-2xl p-6 hover-tilt prediction-card">
+                    <!-- Trophy celebration golden hour background -->
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-oracle-gold to-oracle-emerald rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-trophy text-2xl text-oracle-dark"></i>
+                        </div>
+                        <div class="font-orbitron font-bold text-2xl text-oracle-gold" data-bind="testimonial.earnings">$47,500</div>
+                        <div class="text-sm text-gray-400" data-bind="testimonial.timeframe">Season Winnings</div>
+                    </div>
+                    
+                    <blockquote class="text-center mb-4 italic text-gray-300" data-bind="testimonial.quote">
+                        "Gridiron Oracle's predictions helped me win my first championship and $25,000 grand prize. The trade analyzer alone paid for itself in week 3."
+                    </blockquote>
+                    
+                    <div class="text-center">
+                        <div class="font-semibold" data-bind="testimonial.name">Mike Chen</div>
+                        <div class="text-sm text-oracle-emerald" data-bind="testimonial.title">3x League Champion</div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+                
+                <div class="glass-morphism rounded-2xl p-6 hover-tilt prediction-card">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-oracle-gold to-oracle-emerald rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-trophy text-2xl text-oracle-dark"></i>
+                        </div>
+                        <div class="font-orbitron font-bold text-2xl text-oracle-gold">$62,000</div>
+                        <div class="text-sm text-gray-400">Season Winnings</div>
+                    </div>
+                    
+                    <blockquote class="text-center mb-4 italic text-gray-300">
+                        "From last place to championship in one season. The AI predictions are scary accurate. I've made more money than my day job!"
+                    </blockquote>
+                    
+                    <div class="text-center">
+                        <div class="font-semibold">Sarah Rodriguez</div>
+                        <div class="text-sm text-oracle-emerald">Fantasy Fortune 500</div>
+                    </div>
+                </div>
+                
+                <div class="glass-morphism rounded-2xl p-6 hover-tilt prediction-card">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-oracle-gold to-oracle-emerald rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-crown text-2xl text-oracle-dark"></i>
+                        </div>
+                        <div class="font-orbitron font-bold text-2xl text-oracle-gold">$38,900</div>
+                        <div class="text-sm text-gray-400">DFS Winnings</div>
+                    </div>
+                    
+                    <blockquote class="text-center mb-4 italic text-gray-300">
+                        "The daily fantasy insights are unmatched. I've hit multiple GPP wins using their optimal lineups. Best investment I've made."
+                    </blockquote>
+                    
+                    <div class="text-center">
+                        <div class="font-semibold">Marcus Thompson</div>
+                        <div class="text-sm text-oracle-emerald">DFS Pro Player</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TestimonialsSection -->
+
+    <!-- CTA Section -->
+    <!-- @COMPONENT: CallToActionSection [final conversion push] -->
+    <section class="py-20 px-6 relative">
+        <!-- American football stadium arena with golden trophy background -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('attached_assets/american-football-stadium-arena-ball-trophy-cup-green-grass-illumination-night-d-rendering-112017034_1754593469942.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-oracle-dark via-oracle-dark/80 to-oracle-dark"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <h2 class="font-orbitron font-black text-4xl md:text-6xl mb-6">
+                YOUR CHAMPIONSHIP
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-oracle-emerald to-oracle-gold">
+                    AWAITS
+                </span>
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
+                Join 50,000+ fantasy champions using AI-powered insights to dominate their leagues and earn life-changing money.
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-6 mb-12">
+                <button class="px-10 py-5 bg-oracle-gold text-oracle-dark hover:bg-opacity-90 rounded-xl text-xl font-bold transition-all transform hover:scale-105 hover:shadow-2xl hover:shadow-oracle-gold/50 animate-pulse-glow">
+                    <i class="fas fa-rocket mr-3"></i>
+                    START YOUR 7-DAY FREE TRIAL
+                </button>
+                <div class="text-center">
+                    <div class="text-sm text-gray-400">No credit card required</div>
+                    <div class="text-sm text-oracle-emerald">Cancel anytime</div>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-center space-x-8 text-sm text-gray-400">
+                <span class="flex items-center">
+                    <i class="fas fa-check-circle text-oracle-emerald mr-2"></i>
+                    94.7% Accuracy Rate
+                </span>
+                <span class="flex items-center">
+                    <i class="fas fa-check-circle text-oracle-emerald mr-2"></i>
+                    $50K+ Avg Winnings
+                </span>
+                <span class="flex items-center">
+                    <i class="fas fa-check-circle text-oracle-emerald mr-2"></i>
+                    Money-Back Guarantee
+                </span>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CallToActionSection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [premium glass footer] -->
+    <footer class="glass-morphism mt-20">
+        <div class="max-w-6xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="attached_assets/be5bff6f-4c5c-48b6-b931-54f368860277_1754593808915.png" alt="Gridiron Oracle Logo" class="h-8 w-8" />
+                        <span class="font-orbitron font-bold text-lg text-oracle-emerald">GRIDIRON ORACLE</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        The #1 AI-powered fantasy football platform for championship winners.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-oracle-emerald transition-colors">Predictions</a></li>
+                        <li><a href="#" class="hover:text-oracle-emerald transition-colors">Analytics</a></li>
+                        <li><a href="#" class="hover:text-oracle-emerald transition-colors">Trade Analyzer</a></li>
+                        <li><a href="#" class="hover:text-oracle-emerald transition-colors">Mobile App</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-oracle-emerald transition-colors">Success Stories</a></li>
+                        <li><a href="#" class="hover:text-oracle-emerald transition-colors">Strategy Guides</a></li>
+                        <li><a href="#" class="hover:text-oracle-emerald transition-colors">API Documentation</a></li>
+                        <li><a href="#" class="hover:text-oracle-emerald transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-oracle-emerald transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-oracle-emerald transition-colors">
+                            <i class="fab fa-discord text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-oracle-emerald transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                    <div class="text-sm text-gray-400">
+                        <div>support@gridiron-oracle.com</div>
+                        <div class="live-indicator text-oracle-emerald mt-2">24/7 Support Available</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-gray-400">
+                <div>© 2024 Gridiron Oracle. All rights reserved.</div>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-oracle-emerald transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-oracle-emerald transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-oracle-emerald transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (function() {
+            // Animated counter for stats
+            function animateCounters() {
+                const counters = document.querySelectorAll('[data-bind*="stats"]');
+                counters.forEach(counter => {
+                    // Placeholder for counter animation logic
+                    counter.style.opacity = '1';
+                });
+            }
+            
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Initialize animations when DOM is loaded
+            document.addEventListener('DOMContentLoaded', function() {
+                animateCounters();
+                
+                // Add intersection observer for animation triggers
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, observerOptions);
+                
+                // Observe all cards for scroll animations
+                document.querySelectorAll('.prediction-card').forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(card);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

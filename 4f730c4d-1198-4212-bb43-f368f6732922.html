@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FantasyPro Edge - Elite Fantasy Football Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'nfl-blue': '#013369',
+                    'nfl-orange': '#FF6B35',
+                    'success-green': '#10B981',
+                    'warning-amber': '#F59E0B',
+                    'error-red': '#EF4444'
+                },
+                fontFamily: {
+                    'inter': ['Inter', 'system-ui', 'sans-serif']
+                }
+            }
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- @COMPONENT: Header/Navigation -->
+    <header class="bg-nfl-blue shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-football-ball text-nfl-orange text-2xl mr-3"></i>
+                    <span class="text-white font-bold text-xl">FantasyPro Edge</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#leagues" class="text-gray-200 hover:text-white transition-colors">League Types</a>
+                    <a href="#tools" class="text-gray-200 hover:text-white transition-colors">Tools</a>
+                    <a href="#pricing" class="text-gray-200 hover:text-white transition-colors">Pricing</a>
+                    <a href="#news" class="text-gray-200 hover:text-white transition-colors">News</a>
+                    <button class="bg-nfl-orange text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors">
+                        Get Started
+                    </button>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- @END_COMPONENT: Header/Navigation -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section class="bg-gradient-to-br from-nfl-blue via-blue-700 to-blue-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Dominate Your <span class="text-nfl-orange">Fantasy League</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                    AI-powered insights, real-time analysis, and expert strategies to give you the edge in every fantasy football league format.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <button class="bg-nfl-orange text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-600 transition-all transform hover:scale-105">
+                        Start Free Trial
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-4 rounded-xl font-medium hover:bg-white hover:text-nfl-blue transition-colors">
+                        View Demo
+                    </button>
+                </div>
+                
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-nfl-orange">94%</div>
+                        <div class="text-blue-200">Win Rate Improvement</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-nfl-orange">15K+</div>
+                        <div class="text-blue-200">Fantasy Managers</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-nfl-orange">$2.3M+</div>
+                        <div class="text-blue-200">Prize Money Won</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: League Types Section -->
+    <section id="leagues" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Strategies for Every League Format
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Specialized insights and recommendations tailored to your specific league type and size.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- PPR League -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-chart-line text-success-green text-3xl mr-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-900">PPR League</h3>
+                    </div>
+                    <p class="text-gray-700 mb-6">Point-per-reception strategies focusing on volume targets and reception opportunities.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-success-green mr-2"></i>Reception-based rankings</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success-green mr-2"></i>Target share analysis</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success-green mr-2"></i>PPR sleeper picks</li>
+                    </ul>
+                    <button class="w-full bg-success-green text-white py-3 rounded-lg font-medium hover:bg-green-600 transition-colors">
+                        Explore PPR Strategy
+                    </button>
+                </div>
+                
+                <!-- Dynasty League -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-crown text-purple-600 text-3xl mr-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-900">Dynasty</h3>
+                    </div>
+                    <p class="text-gray-700 mb-6">Long-term value analysis and rookie projections for dynasty league dominance.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-purple-600 mr-2"></i>Rookie dynasty rankings</li>
+                        <li class="flex items-center"><i class="fas fa-check text-purple-600 mr-2"></i>Long-term value metrics</li>
+                        <li class="flex items-center"><i class="fas fa-check text-purple-600 mr-2"></i>Dynasty trade targets</li>
+                    </ul>
+                    <button class="w-full bg-purple-600 text-white py-3 rounded-lg font-medium hover:bg-purple-700 transition-colors">
+                        Master Dynasty Strategy
+                    </button>
+                </div>
+                
+                <!-- Best Ball -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-bullseye text-blue-600 text-3xl mr-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-900">Best Ball</h3>
+                    </div>
+                    <p class="text-gray-700 mb-6">Optimal draft strategies and stack analysis for set-and-forget leagues.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-blue-600 mr-2"></i>Draft optimization</li>
+                        <li class="flex items-center"><i class="fas fa-check text-blue-600 mr-2"></i>Stack recommendations</li>
+                        <li class="flex items-center"><i class="fas fa-check text-blue-600 mr-2"></i>Ceiling projections</li>
+                    </ul>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Optimize Best Ball
+                    </button>
+                </div>
+                
+                <!-- Redraft -->
+                <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-sync-alt text-nfl-orange text-3xl mr-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-900">Redraft</h3>
+                    </div>
+                    <p class="text-gray-700 mb-6">Season-long strategies for standard redraft leagues with weekly optimization.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-nfl-orange mr-2"></i>Weekly start/sit advice</li>
+                        <li class="flex items-center"><i class="fas fa-check text-nfl-orange mr-2"></i>Waiver wire targets</li>
+                        <li class="flex items-center"><i class="fas fa-check text-nfl-orange mr-2"></i>Matchup analysis</li>
+                    </ul>
+                    <button class="w-full bg-nfl-orange text-white py-3 rounded-lg font-medium hover:bg-orange-600 transition-colors">
+                        Dominate Redraft
+                    </button>
+                </div>
+                
+                <!-- Keeper League -->
+                <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-lock text-warning-amber text-3xl mr-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-900">Keeper</h3>
+                    </div>
+                    <p class="text-gray-700 mb-6">Strategic keeper selection and draft planning for multi-year value.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-warning-amber mr-2"></i>Keeper value analysis</li>
+                        <li class="flex items-center"><i class="fas fa-check text-warning-amber mr-2"></i>Future year projections</li>
+                        <li class="flex items-center"><i class="fas fa-check text-warning-amber mr-2"></i>Contract strategies</li>
+                    </ul>
+                    <button class="w-full bg-warning-amber text-white py-3 rounded-lg font-medium hover:bg-yellow-600 transition-colors">
+                        Master Keeper Strategy
+                    </button>
+                </div>
+                
+                <!-- League Size Options -->
+                <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-users text-gray-600 text-3xl mr-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-900">League Sizes</h3>
+                    </div>
+                    <p class="text-gray-700 mb-6">Customized strategies based on your league's competitive depth.</p>
+                    <div class="grid grid-cols-2 gap-2 mb-6">
+                        <span class="bg-white px-3 py-2 rounded-lg text-center font-medium">8-Team</span>
+                        <span class="bg-white px-3 py-2 rounded-lg text-center font-medium">10-Team</span>
+                        <span class="bg-white px-3 py-2 rounded-lg text-center font-medium">12-Team</span>
+                        <span class="bg-white px-3 py-2 rounded-lg text-center font-medium">14-Team</span>
+                    </div>
+                    <button class="w-full bg-gray-600 text-white py-3 rounded-lg font-medium hover:bg-gray-700 transition-colors">
+                        Size-Specific Strategy
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: League Types Section -->
+
+    <!-- @COMPONENT: Real-time News & Analysis -->
+    <section id="news" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Breaking News & <span class="text-nfl-orange">Live Analysis</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    Stay ahead of the competition with real-time updates and instant fantasy impact analysis.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- News Feed -->
+                <div class="bg-gray-800 rounded-2xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold">Live News Feed</h3>
+                        <span class="bg-error-red text-white px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-circle text-xs mr-1"></i> LIVE
+                        </span>
+                    </div>
+                    
+                    <div class="space-y-4" data-mock="true">
+                        <!-- Mock news items -->
+                        <div class="border-l-4 border-nfl-orange pl-4 py-3 bg-gray-700 rounded-r-lg">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-nfl-orange font-semibold text-sm">INJURY UPDATE</span>
+                                <span class="text-gray-400 text-sm">2 min ago</span>
+                            </div>
+                            <p class="text-white font-medium">CMC listed as questionable for Sunday's game vs Cardinals</p>
+                            <p class="text-gray-300 text-sm mt-1">Fantasy Impact: Monitor practice reports. Backup Jordan Mason becomes viable flex option.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-success-green pl-4 py-3 bg-gray-700 rounded-r-lg">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-success-green font-semibold text-sm">OPPORTUNITY</span>
+                                <span class="text-gray-400 text-sm">15 min ago</span>
+                            </div>
+                            <p class="text-white font-medium">Rookie WR Marvin Harrison Jr. seeing increased red zone targets</p>
+                            <p class="text-gray-300 text-sm mt-1">Fantasy Impact: Strong buy candidate in dynasty formats. Consider starting in redraft leagues.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-warning-amber pl-4 py-3 bg-gray-700 rounded-r-lg">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-warning-amber font-semibold text-sm">TRADE ALERT</span>
+                                <span class="text-gray-400 text-sm">32 min ago</span>
+                            </div>
+                            <p class="text-white font-medium">Seahawks acquire linebacker in trade - impacts defensive scoring</p>
+                            <p class="text-gray-300 text-sm mt-1">Fantasy Impact: Seattle D/ST becomes more attractive streaming option.</p>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-6 bg-nfl-orange text-white py-3 rounded-lg font-medium hover:bg-orange-600 transition-colors">
+                        View All News
+                    </button>
+                </div>
+                
+                <!-- Player Spotlight -->
+                <div class="bg-gray-800 rounded-2xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold">AI Player Analysis</h3>
+                        <i class="fas fa-robot text-nfl-orange text-2xl"></i>
+                    </div>
+                    
+                    <!-- Featured Player Card -->
+                    <div class="bg-gradient-to-r from-nfl-blue to-blue-700 rounded-xl p-6 mb-6" data-mock="true">
+                        <div class="flex items-center mb-4">
+                            <!-- Mock player image from unsplash -->
+                            <!-- Professional football player in action during a game -->
+                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" alt="NFL player in action" class="w-16 h-16 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="text-xl font-bold">Ja'Marr Chase</h4>
+                                <p class="text-blue-200">WR • Cincinnati Bengals</p>
+                            </div>
+                            <div class="ml-auto text-center">
+                                <div class="text-2xl font-bold text-success-green">BUY</div>
+                                <div class="text-sm text-blue-200">Confidence: 94%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                            <div>
+                                <div class="text-lg font-bold">127</div>
+                                <div class="text-blue-200 text-sm">Targets</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-bold">72%</div>
+                                <div class="text-blue-200 text-sm">Catch Rate</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-bold">15.2</div>
+                                <div class="text-blue-200 text-sm">YAC/Catch</div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-blue-100 text-sm">
+                            AI Analysis: Chase's target share has increased 23% over the last 3 games. 
+                            Upcoming matchups favor WR production. Strong buy candidate for championship push.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="bg-success-green text-white py-3 rounded-lg font-medium hover:bg-green-600 transition-colors">
+                            <i class="fas fa-arrow-up mr-2"></i>Buy List
+                        </button>
+                        <button class="bg-error-red text-white py-3 rounded-lg font-medium hover:bg-red-600 transition-colors">
+                            <i class="fas fa-arrow-down mr-2"></i>Sell List
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Real-time News & Analysis -->
+
+    <!-- @COMPONENT: Trade Calculator Tool -->
+    <section id="tools" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Advanced Fantasy Tools
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Make smarter decisions with our suite of AI-powered analysis tools and calculators.
+                </p>
+            </div>
+            
+            <!-- Trade Calculator -->
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-3xl p-8 mb-12">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                        <i class="fas fa-exchange-alt text-nfl-orange mr-3"></i>
+                        AI Trade Calculator
+                    </h3>
+                    <p class="text-gray-700">Analyze trade value and get AI-powered recommendations</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Team A -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg">
+                        <h4 class="text-xl font-bold text-gray-900 mb-4 text-center">You Give</h4>
+                        <div class="space-y-4" data-mock="true">
+                            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-center">
+                                    <!-- Professional NFL running back in uniform -->
+                                    <img src="https://pixabay.com/get/gad0ff4f0ce20c6a0e5b81d251178a94767f23687ca61c8dc6bf87748d186b58feeb9ae2592436dfab270ac601da6147a4ecec3ba76bbfc738cc31f508d6ba3c0_1280.jpg" alt="NFL running back" class="w-12 h-12 rounded-full object-cover mr-3">
+                                    <div>
+                                        <div class="font-semibold">Saquon Barkley</div>
+                                        <div class="text-sm text-gray-600">RB • Philadelphia Eagles</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-nfl-blue">85</div>
+                                    <div class="text-sm text-gray-600">Trade Value</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-center">
+                                    <!-- Professional NFL wide receiver making a catch -->
+                                    <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" alt="NFL wide receiver" class="w-12 h-12 rounded-full object-cover mr-3">
+                                    <div>
+                                        <div class="font-semibold">DK Metcalf</div>
+                                        <div class="text-sm text-gray-600">WR • Seattle Seahawks</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-nfl-blue">72</div>
+                                    <div class="text-sm text-gray-600">Trade Value</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 bg-gray-200 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Player
+                        </button>
+                        
+                        <div class="mt-6 p-4 bg-red-50 rounded-lg border border-red-200">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-error-red">157</div>
+                                <div class="text-sm text-red-600">Total Trade Value</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Team B -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg">
+                        <h4 class="text-xl font-bold text-gray-900 mb-4 text-center">You Receive</h4>
+                        <div class="space-y-4" data-mock="true">
+                            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-center">
+                                    <!-- Professional NFL quarterback throwing a pass -->
+                                    <img src="https://pixabay.com/get/gf08dac7ec298d1e5428a87bb3bc9c7cd75ac465ea06c6683bd6a17a6441a3913c6deeb82e7f069e3bc11d1dfb7fc2f0c6312dbbdbc287e15746a2f4c357af40c_1280.jpg" alt="NFL quarterback" class="w-12 h-12 rounded-full object-cover mr-3">
+                                    <div>
+                                        <div class="font-semibold">Josh Allen</div>
+                                        <div class="text-sm text-gray-600">QB • Buffalo Bills</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-nfl-blue">95</div>
+                                    <div class="text-sm text-gray-600">Trade Value</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-center">
+                                    <!-- Professional NFL tight end catching a pass -->
+                                    <img src="https://pixabay.com/get/g08df82e6f2a464a14f6b7e6b8543178baef2c9060d3beecd28f4dedb5922a71e7453f09276f0295330bc1527b6b34fb250a870e0545fb53265768fc0fe2c44c9_1280.jpg" alt="NFL tight end" class="w-12 h-12 rounded-full object-cover mr-3">
+                                    <div>
+                                        <div class="font-semibold">Travis Kelce</div>
+                                        <div class="text-sm text-gray-600">TE • Kansas City Chiefs</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-nfl-blue">78</div>
+                                    <div class="text-sm text-gray-600">Trade Value</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 bg-gray-200 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Player
+                        </button>
+                        
+                        <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-success-green">173</div>
+                                <div class="text-sm text-green-600">Total Trade Value</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Trade Analysis -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-xl font-bold text-gray-900">AI Trade Analysis</h4>
+                        <span class="bg-success-green text-white px-4 py-2 rounded-full font-medium">
+                            <i class="fas fa-thumbs-up mr-2"></i>Good Trade
+                        </span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-success-green">+16</div>
+                            <div class="text-sm text-gray-600">Value Difference</div>
+                            <div class="text-xs text-green-600 mt-1">You gain value</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-nfl-blue">87%</div>
+                            <div class="text-sm text-gray-600">Win Probability</div>
+                            <div class="text-xs text-blue-600 mt-1">Increases your odds</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-warning-amber">B+</div>
+                            <div class="text-sm text-gray-600">Trade Grade</div>
+                            <div class="text-xs text-yellow-600 mt-1">Above average deal</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg" data-mock="true">
+                        <p class="text-blue-900">
+                            <strong>AI Recommendation:</strong> This trade significantly improves your QB position while maintaining RB depth. 
+                            Allen's dual-threat capability provides a higher ceiling than your current options. 
+                            Kelce remains the TE1 in most scoring formats. Consider accepting this offer.
+                        </p>
+                    </div>
+                    
+                    <button class="w-full mt-6 bg-nfl-orange text-white py-4 rounded-lg font-bold text-lg hover:bg-orange-600 transition-colors">
+                        Get Full Analysis Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Trade Calculator Tool -->
+
+    <!-- @COMPONENT: Subscription Pricing -->
+    <section id="pricing" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Choose Your <span class="text-nfl-orange">Competitive Edge</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    Select the plan that fits your fantasy football ambitions and budget.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Free Tier -->
+                <div class="bg-gray-800 rounded-2xl p-8 border-2 border-gray-700 hover:border-gray-600 transition-all">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Free Scout</h3>
+                        <div class="text-4xl font-bold mb-2">$0</div>
+                        <div class="text-gray-400">Forever</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Basic player rankings</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Weekly injury updates</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Limited news feed access</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-gray-500 mr-3"></i>
+                            <span>AI-powered analysis</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-gray-500 mr-3"></i>
+                            <span>Trade calculator</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-gray-500 mr-3"></i>
+                            <span>Premium sleeper picks</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-700 text-white py-3 rounded-lg font-medium hover:bg-gray-600 transition-colors">
+                        Get Started Free
+                    </button>
+                </div>
+                
+                <!-- Premium Tier -->
+                <div class="bg-gradient-to-br from-nfl-blue to-blue-700 rounded-2xl p-8 border-2 border-nfl-orange transform scale-105 shadow-2xl">
+                    <div class="text-center mb-8">
+                        <div class="bg-nfl-orange text-white px-4 py-1 rounded-full text-sm font-bold mb-4">
+                            MOST POPULAR
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Premium Pro</h3>
+                        <div class="text-4xl font-bold mb-2">$29</div>
+                        <div class="text-blue-200">per month</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Everything in Free</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>AI trade analyzer</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Real-time news alerts</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>League-specific strategies</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Weekly sleeper picks</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Start/sit recommendations</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-nfl-orange text-white py-3 rounded-lg font-bold hover:bg-orange-600 transition-colors">
+                        Start Pro Trial
+                    </button>
+                </div>
+                
+                <!-- Elite Tier -->
+                <div class="bg-gray-800 rounded-2xl p-8 border-2 border-yellow-500 hover:border-yellow-400 transition-all">
+                    <div class="text-center mb-8">
+                        <div class="bg-yellow-500 text-black px-4 py-1 rounded-full text-sm font-bold mb-4">
+                            ELITE
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Championship Elite</h3>
+                        <div class="text-4xl font-bold mb-2">$79</div>
+                        <div class="text-gray-400">per month</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Everything in Premium</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Personal AI fantasy assistant</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Custom league analysis</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Dynasty and keeper tools</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Priority customer support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-success-green mr-3"></i>
+                            <span>Exclusive expert content</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-yellow-500 text-black py-3 rounded-lg font-bold hover:bg-yellow-400 transition-colors">
+                        Go Elite
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-400 mb-4">All plans include a 7-day free trial • Cancel anytime</p>
+                <div class="flex items-center justify-center space-x-6">
+                    <span class="flex items-center text-gray-300">
+                        <i class="fas fa-shield-alt text-success-green mr-2"></i>
+                        SSL Encrypted
+                    </span>
+                    <span class="flex items-center text-gray-300">
+                        <i class="fas fa-credit-card text-success-green mr-2"></i>
+                        Secure Payments
+                    </span>
+                    <span class="flex items-center text-gray-300">
+                        <i class="fas fa-undo text-success-green mr-2"></i>
+                        Money Back Guarantee
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Subscription Pricing -->
+
+    <!-- @COMPONENT: Testimonials & Social Proof -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Winning Fantasy Managers Choose Us
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Join thousands of fantasy football champions who trust our AI-powered insights.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Testimonial 1 -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl shadow-lg" data-mock="true">
+                    <div class="flex items-center mb-6">
+                        <!-- Professional businessman in suit looking confident -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=80&h=80" alt="Fantasy football manager testimonial" class="w-16 h-16 rounded-full object-cover mr-4">
+                        <div>
+                            <div class="font-bold text-gray-900">Mike Rodriguez</div>
+                            <div class="text-gray-600">3-Time League Champion</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "The AI trade analyzer helped me make the key moves that won me the championship. 
+                        The sleeper picks were spot-on all season long. Worth every penny!"
+                    </p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl shadow-lg" data-mock="true">
+                    <div class="flex items-center mb-6">
+                        <!-- Professional woman smiling confidently -->
+                        <img src="https://pixabay.com/get/gd4a4d5908585a5582807c3d74e38c30cdd82d468b66774f77674042f09d0e3d4a6d563505e882bdc8803563175df176854d3fc55d7eaee4af263240ba2bf0b81_1280.jpg" alt="Fantasy football manager testimonial" class="w-16 h-16 rounded-full object-cover mr-4">
+                        <div>
+                            <div class="font-bold text-gray-900">Sarah Chen</div>
+                            <div class="text-gray-600">Dynasty League Winner</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "Their dynasty analysis is unmatched. I've built a powerhouse team following their rookie rankings 
+                        and long-term value projections. Game-changing insights!"
+                    </p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gradient-to-br from-orange-50 to-red-100 p-8 rounded-2xl shadow-lg" data-mock="true">
+                    <div class="flex items-center mb-6">
+                        <!-- Professional young man in casual business attire -->
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=80&h=80" alt="Fantasy football manager testimonial" class="w-16 h-16 rounded-full object-cover mr-4">
+                        <div>
+                            <div class="font-bold text-gray-900">David Park</div>
+                            <div class="text-gray-600">Best Ball Expert</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "Finally found a platform that understands Best Ball strategy. Their stack analysis and ceiling 
+                        projections helped me crush the competition in multiple tournaments."
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Stats Bar -->
+            <div class="bg-gray-900 rounded-2xl p-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-nfl-orange">15,000+</div>
+                        <div class="text-gray-300">Active Users</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-nfl-orange">94%</div>
+                        <div class="text-gray-300">Win Rate Increase</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-nfl-orange">$2.3M</div>
+                        <div class="text-gray-300">Prize Money Won</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-nfl-orange">4.9/5</div>
+                        <div class="text-gray-300">User Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Testimonials & Social Proof -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-football-ball text-nfl-orange text-3xl mr-3"></i>
+                        <span class="text-2xl font-bold">FantasyPro Edge</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        The ultimate AI-powered fantasy football platform for serious managers who want to dominate their leagues.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Platform -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Platform</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">League Types</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Trade Calculator</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Player Analysis</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">News Feed</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">AI Assistant</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Support</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400">
+                        © 2024 FantasyPro Edge. All rights reserved.
+                    </p>
+                    <div class="mt-4 md:mt-0 flex items-center space-x-6">
+                        <span class="text-gray-400">Powered by AI</span>
+                        <span class="flex items-center text-success-green">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            SSL Secured
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+    // TODO: Implement business logic, API calls, and state management
+    // Smooth scrolling for navigation links
+    (function() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle (placeholder functionality)
+        const mobileMenuBtn = document.querySelector('.md\\:hidden button');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                // TODO: Implement mobile menu toggle
+                console.log('Mobile menu toggle clicked');
+            });
+        }
+
+        // Add some interactive feedback for buttons
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                // TODO: Implement specific button actions based on context
+                if (this.textContent.includes('Get Started') || this.textContent.includes('Start')) {
+                    console.log('Signup/trial flow should be initiated');
+                }
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

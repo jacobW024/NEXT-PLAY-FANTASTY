@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Solutions Pro - Premium Freelance Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); }
+        .service-card:hover { transform: translateY(-4px); transition: transform 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- @COMPONENT: Header [navigation, logo, CTA] -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-rocket text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">Digital Solutions Pro</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#services" class="text-gray-600 hover:text-primary transition-colors">Services</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-primary transition-colors">Portfolio</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-primary transition-colors">Testimonials</a>
+                    <a href="#about" class="text-gray-600 hover:text-primary transition-colors">About</a>
+                </div>
+                
+                <button class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors" data-event="click:handleGetStarted">
+                    Get Started
+                </button>
+                
+                <div class="md:hidden">
+                    <button class="text-gray-600" data-event="click:toggleMobileMenu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: Hero [main value proposition, CTA] -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                Grow Your Business with<br/>
+                <span class="text-yellow-300">Premium Digital Services</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto">
+                Get professional web design, compelling content, and powerful social media management that converts visitors into customers
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <button class="bg-secondary text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-600 transition-colors flex items-center justify-center" data-event="click:handleViewServices">
+                    <i class="fas fa-play mr-2"></i>
+                    View Services & Pricing
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white hover:text-primary transition-colors" data-event="click:handleFreeConsultation">
+                    Free Consultation
+                </button>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-8 text-blue-100">
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle text-secondary mr-2"></i>
+                    <span>Money-back guarantee</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-clock text-secondary mr-2"></i>
+                    <span>Fast 48-hour delivery</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-star text-accent mr-2"></i>
+                    <span>100+ satisfied clients</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero -->
+
+    <!-- @COMPONENT: Services [service cards with pricing] -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    High-Impact Services That Drive Results
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Choose from our proven service packages designed to boost your revenue and online presence
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Web Design Service -->
+                <div class="service-card bg-white rounded-xl shadow-lg border border-gray-200 p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-secondary text-white px-3 py-1 rounded-bl-lg text-sm font-semibold">
+                        POPULAR
+                    </div>
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-laptop-code text-primary text-2xl"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Web Design & Development</h3>
+                    <p class="text-gray-600 mb-6">Professional websites that convert visitors into customers with modern design and lightning-fast performance.</p>
+                    
+                    <div class="mb-6">
+                        <div class="text-3xl font-bold text-gray-900 mb-1">$797 - $2,497</div>
+                        <div class="text-gray-600">Starting price</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Custom responsive design
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            SEO optimization included
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Mobile-first approach
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Content management system
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            30 days of support
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors" data-event="click:handleOrderWebDesign">
+                        Order Now
+                    </button>
+                </div>
+                
+                <!-- Content Writing Service -->
+                <div class="service-card bg-white rounded-xl shadow-lg border border-gray-200 p-8">
+                    <div class="w-16 h-16 bg-secondary bg-opacity-10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-pen-fancy text-secondary text-2xl"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Content Writing & Copy</h3>
+                    <p class="text-gray-600 mb-6">Compelling content that engages your audience and drives conversions with strategic copywriting.</p>
+                    
+                    <div class="mb-6">
+                        <div class="text-3xl font-bold text-gray-900 mb-1">$147 - $497</div>
+                        <div class="text-gray-600">Per project</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Blog posts & articles
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Sales page copy
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Email sequences
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            SEO-optimized content
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Unlimited revisions
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors" data-event="click:handleOrderContent">
+                        Order Now
+                    </button>
+                </div>
+                
+                <!-- Social Media Management Service -->
+                <div class="service-card bg-white rounded-xl shadow-lg border border-gray-200 p-8">
+                    <div class="w-16 h-16 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-hashtag text-accent text-2xl"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Social Media Management</h3>
+                    <p class="text-gray-600 mb-6">Strategic social media campaigns that build brand awareness and generate qualified leads.</p>
+                    
+                    <div class="mb-6">
+                        <div class="text-3xl font-bold text-gray-900 mb-1">$497 - $1,497</div>
+                        <div class="text-gray-600">Per month</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Content calendar planning
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Daily posting & engagement
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Graphic design included
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Analytics & reporting
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-3"></i>
+                            Ad campaign management
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors" data-event="click:handleOrderSocial">
+                        Order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Services -->
+
+    <!-- @COMPONENT: Portfolio [work showcase] -->
+    <section id="portfolio" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Recent Work That Delivers Results
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    See how we've helped businesses like yours increase revenue and grow their online presence
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolio Item 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group">
+                    <!-- Modern e-commerce website homepage with clean product grid layout -->
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="E-commerce website design mockup" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2">E-commerce Platform</h3>
+                        <p class="text-gray-600 mb-4">Complete online store with payment integration and inventory management.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-secondary font-semibold">+185% Revenue Increase</span>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">React</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Stripe</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group">
+                    <!-- Professional business blog layout with article previews and sidebar -->
+                    <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Business blog and content strategy" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2">Content Marketing Campaign</h3>
+                        <p class="text-gray-600 mb-4">Strategic blog content and email sequences that convert readers to customers.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-secondary font-semibold">+240% Lead Generation</span>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">SEO</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Email</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group">
+                    <!-- Social media dashboard showing engagement metrics and post scheduling -->
+                    <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Social media marketing dashboard" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2">Social Media Growth</h3>
+                        <p class="text-gray-600 mb-4">Complete social media strategy with daily content and paid advertising.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-secondary font-semibold">+320% Engagement</span>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Instagram</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Facebook</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 4 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group">
+                    <!-- Professional service business landing page with contact forms -->
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Professional services website" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2">Professional Services Site</h3>
+                        <p class="text-gray-600 mb-4">High-converting landing page for consulting business with lead capture.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-secondary font-semibold">+150% Conversions</span>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Landing</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Forms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 5 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group">
+                    <!-- Mobile app interface design with modern UI elements -->
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Mobile app user interface design" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2">Mobile App Design</h3>
+                        <p class="text-gray-600 mb-4">User-friendly mobile application with intuitive navigation and modern UI.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-secondary font-semibold">+95% User Retention</span>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">iOS</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Android</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 6 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden group">
+                    <!-- Email marketing campaign design with newsletter templates -->
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Email marketing campaign design" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2">Email Marketing</h3>
+                        <p class="text-gray-600 mb-4">Automated email sequences that nurture leads and drive sales.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-secondary font-semibold">+275% Open Rate</span>
+                            <div class="flex space-x-2">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Mailchimp</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 text-sm rounded">Automation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors" data-event="click:handleViewAllWork">
+                    View All Work
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Portfolio -->
+
+    <!-- @COMPONENT: Testimonials [client feedback] -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    What Our Clients Say
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Real results from real businesses who trusted us with their digital growth
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 rounded-xl p-8 relative">
+                    <div class="absolute -top-4 left-8">
+                        <i class="fas fa-quote-left text-primary text-3xl"></i>
+                    </div>
+                    <div class="pt-6">
+                        <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                            "Our new website generated $50,000 in sales within the first month. The design is beautiful and converts incredibly well."
+                        </p>
+                        <div class="flex items-center">
+                            <!-- Professional businesswoman headshot for testimonial -->
+                            <img src="https://pixabay.com/get/g39bf21ecd4eab56e8ccb7441553eb188187ed63ddffe4edaa764f652e4514fb16242320b61dee057522750f4d34fb4446929618be48923b90c060ebb142a3cdb_1280.jpg" alt="Sarah Johnson, CEO testimonial" class="w-12 h-12 rounded-full object-cover mr-4" />
+                            <div>
+                                <h4 class="font-semibold text-gray-900" data-bind="testimonial.name">Sarah Johnson</h4>
+                                <p class="text-gray-600" data-bind="testimonial.title">CEO, TechStart Inc</p>
+                            </div>
+                        </div>
+                        <div class="flex text-accent mt-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 rounded-xl p-8 relative">
+                    <div class="absolute -top-4 left-8">
+                        <i class="fas fa-quote-left text-primary text-3xl"></i>
+                    </div>
+                    <div class="pt-6">
+                        <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                            "The content strategy doubled our organic traffic in 3 months. Our blog posts now rank #1 for our target keywords."
+                        </p>
+                        <div class="flex items-center">
+                            <!-- Professional businessman headshot for testimonial -->
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Michael Chen, Marketing Director testimonial" class="w-12 h-12 rounded-full object-cover mr-4" />
+                            <div>
+                                <h4 class="font-semibold text-gray-900" data-bind="testimonial.name">Michael Chen</h4>
+                                <p class="text-gray-600" data-bind="testimonial.title">Marketing Director, GrowthCo</p>
+                            </div>
+                        </div>
+                        <div class="flex text-accent mt-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 rounded-xl p-8 relative">
+                    <div class="absolute -top-4 left-8">
+                        <i class="fas fa-quote-left text-primary text-3xl"></i>
+                    </div>
+                    <div class="pt-6">
+                        <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                            "Social media management transformed our brand. We went from 500 to 25K followers and our engagement rate is through the roof."
+                        </p>
+                        <div class="flex items-center">
+                            <!-- Professional businesswoman headshot for testimonial -->
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Lisa Rodriguez, Founder testimonial" class="w-12 h-12 rounded-full object-cover mr-4" />
+                            <div>
+                                <h4 class="font-semibold text-gray-900" data-bind="testimonial.name">Lisa Rodriguez</h4>
+                                <p class="text-gray-600" data-bind="testimonial.title">Founder, Fashion Forward</p>
+                            </div>
+                        </div>
+                        <div class="flex text-accent mt-4">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Testimonials -->
+
+    <!-- @COMPONENT: About [credibility section] -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Why Choose Digital Solutions Pro?
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                        We're not just another agency - we're your dedicated partner in digital growth
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <!-- Professional team working at modern office with laptops and designs -->
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Professional team collaborating on digital projects" class="rounded-xl shadow-lg" />
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">5+ Years of Proven Results</h3>
+                        <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                            We've helped over 200+ businesses increase their revenue through strategic digital solutions. 
+                            Our data-driven approach combines creative design with conversion optimization to deliver 
+                            measurable results that matter to your bottom line.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-6 mb-8">
+                            <div class="text-center p-4 bg-white rounded-lg shadow">
+                                <div class="text-2xl font-bold text-primary mb-1">200+</div>
+                                <div class="text-gray-600">Projects Completed</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg shadow">
+                                <div class="text-2xl font-bold text-secondary mb-1">$2M+</div>
+                                <div class="text-gray-600">Client Revenue Generated</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg shadow">
+                                <div class="text-2xl font-bold text-accent mb-1">98%</div>
+                                <div class="text-gray-600">Client Satisfaction</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg shadow">
+                                <div class="text-2xl font-bold text-primary mb-1">24hr</div>
+                                <div class="text-gray-600">Average Response</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors" data-event="click:handleLearnMore">
+                                Learn More About Us
+                            </button>
+                            <button class="border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors" data-event="click:handleViewCredentials">
+                                View Credentials
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: About -->
+
+    <!-- @COMPONENT: Contact [lead capture and CTA] -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Ready to Grow Your Business?
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                        Get a free consultation and custom strategy for your business. No obligations, just actionable insights.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="bg-gray-50 rounded-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Get Your Free Consultation</h3>
+                        
+                        <form class="space-y-6" data-event="submit:handleContactForm">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Full Name *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your full name" data-bind="form.name" />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Email Address *</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your email" data-bind="form.email" />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your phone number" data-bind="form.phone" />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Service Interest *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-bind="form.service">
+                                    <option value="">Select a service</option>
+                                    <option value="web-design">Web Design & Development</option>
+                                    <option value="content-writing">Content Writing & Copy</option>
+                                    <option value="social-media">Social Media Management</option>
+                                    <option value="all-services">All Services</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Project Budget</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" data-bind="form.budget">
+                                    <option value="">Select budget range</option>
+                                    <option value="under-1000">Under $1,000</option>
+                                    <option value="1000-2500">$1,000 - $2,500</option>
+                                    <option value="2500-5000">$2,500 - $5,000</option>
+                                    <option value="5000-10000">$5,000 - $10,000</option>
+                                    <option value="over-10000">$10,000+</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Project Details</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Tell us about your project and goals..." data-bind="form.message"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-secondary text-white py-4 rounded-lg text-lg font-semibold hover:bg-green-600 transition-colors">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Get Free Consultation
+                            </button>
+                        </form>
+                        
+                        <p class="text-gray-600 text-sm mt-4 text-center">
+                            We'll respond within 2 hours during business days
+                        </p>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Get In Touch</h3>
+                            <p class="text-gray-600 text-lg mb-8">
+                                Ready to start your project? Contact us directly or schedule a free consultation call to discuss your needs.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Email Us</h4>
+                                    <p class="text-gray-600">hello@digitalsolutionspro.com</p>
+                                    <p class="text-gray-500 text-sm">We respond within 2 hours</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-secondary bg-opacity-10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone text-secondary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Call Us</h4>
+                                    <p class="text-gray-600">+1 (555) 123-4567</p>
+                                    <p class="text-gray-500 text-sm">Mon-Fri, 9AM-6PM EST</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-calendar text-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Schedule a Call</h4>
+                                    <p class="text-gray-600">Book a free 30-minute strategy session</p>
+                                    <button class="text-primary font-semibold hover:underline text-sm mt-1" data-event="click:handleScheduleCall">
+                                        View Available Times →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-primary to-blue-600 rounded-xl p-6 text-white">
+                            <h4 class="font-semibold text-lg mb-2">🎉 Limited Time Offer</h4>
+                            <p class="mb-4">Get 20% off your first project when you sign up this month!</p>
+                            <button class="bg-white text-primary px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors" data-event="click:handleSpecialOffer">
+                                Claim Your Discount
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="text-gray-600 mb-4">Follow us for tips and updates</p>
+                            <div class="flex justify-center space-x-4">
+                                <a href="#" class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Contact -->
+
+    <!-- @COMPONENT: Footer [company info, links] -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-rocket text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">Digital Solutions Pro</span>
+                    </div>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        We help businesses grow through strategic digital solutions that drive real results. 
+                        From web design to content marketing, we're your trusted partner in digital success.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Web Design</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Web Development</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Content Writing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Copywriting</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Social Media</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">SEO Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Testimonials</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0">
+                        © 2024 Digital Solutions Pro. All rights reserved.
+                    </p>
+                    <div class="flex items-center space-x-6">
+                        <span class="text-gray-400">🔒 SSL Secured</span>
+                        <span class="text-gray-400">💳 Stripe Payments</span>
+                        <span class="text-gray-400">⚡ 99.9% Uptime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.querySelector('[data-event="click:toggleMobileMenu"]');
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function() {
+                    // TODO: Implement mobile menu toggle functionality
+                    console.log('Mobile menu toggle clicked');
+                });
+            }
+
+            // Form submission handler
+            const contactForm = document.querySelector('[data-event="submit:handleContactForm"]');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement form submission logic, validation, and API integration
+                    console.log('Contact form submitted');
+                    
+                    // Show success message (placeholder)
+                    alert('Thank you for your inquiry! We\'ll get back to you within 2 hours.');
+                });
+            }
+
+            // Service order buttons
+            document.querySelectorAll('[data-event^="click:handleOrder"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    // TODO: Implement service ordering system with payment integration
+                    console.log('Service order clicked:', this.getAttribute('data-event'));
+                });
+            });
+
+            // CTA buttons
+            document.querySelectorAll('[data-event^="click:handle"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    // TODO: Implement specific CTA actions
+                    console.log('CTA clicked:', this.getAttribute('data-event'));
+                });
+            });
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe service cards and portfolio items
+            document.querySelectorAll('.service-card, .bg-white.rounded-xl.shadow-lg').forEach(el => {
+                observer.observe(el);
+            });
+        })();
+    </script>
+
+    <style>
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body>
+</html>
